@@ -1,6 +1,6 @@
 # Multi-Location Finance Reconciliation Pipeline
 
-[![CI](https://github.com/jjeong4335/finrecon/actions/workflows/ci.yml/badge.svg)](https://github.com/jjeong4335/finrecon/actions/workflows/ci.yml)
+[![CI](https://github.com/jjeong4335/payment-reconciliation-automation/actions/workflows/ci.yml/badge.svg)](https://github.com/jjeong4335/payment-reconciliation-automation/actions/workflows/ci.yml)
 
 > **Independent portfolio demonstration.** This demonstration uses synthetic sandbox financial records and historical
 > public retail transaction data from UCI. No real QuickBooks or Stripe customer transactions are included. Not
@@ -25,7 +25,7 @@ discipline on messy real-world data.
 **Live demo:** [3-229-13-33.sslip.io](https://3-229-13-33.sslip.io) (AWS EC2, served from the QuickBooks + Stripe sandbox snapshot) · **Start here:** [exceptions](https://3-229-13-33.sslip.io/reconciliation/) · **Static snapshot:** `python -m finrecon.pipeline report`
 
 ```bash
-git clone https://github.com/jjeong4335/finrecon && cd finrecon
+git clone https://github.com/jjeong4335/payment-reconciliation-automation && cd payment-reconciliation-automation
 pip install -r requirements-dev.txt
 python -m finrecon.pipeline demo && python manage.py runserver     # http://127.0.0.1:8000
 ```

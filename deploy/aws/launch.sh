@@ -14,7 +14,7 @@ REGION="${AWS_REGION:-${AWS_DEFAULT_REGION:-$(aws configure get region 2>/dev/nu
 REGION="${REGION:-us-east-1}"
 TYPE="${INSTANCE_TYPE:-t4g.small}"
 NAME="finrecon-demo"
-REPO="${REPO:-https://github.com/jjeong4335/finrecon.git}"
+REPO="${REPO:-https://github.com/jjeong4335/payment-reconciliation-automation.git}"
 KEY_FILE="$HOME/.ssh/${NAME}.pem"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TAG="ResourceType=%s,Tags=[{Key=Name,Value=${NAME}},{Key=Project,Value=${NAME}}]"

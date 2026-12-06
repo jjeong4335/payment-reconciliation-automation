@@ -49,7 +49,7 @@ class Settings:
     raw_dir: Path = field(default_factory=lambda: Path(_env("RAW_DIR", str(ROOT / "data" / "raw"))))
     mock_ad_api_url: str = field(default_factory=lambda: _env("MOCK_AD_API_URL", ""))
     github_url: str = field(
-        default_factory=lambda: _env("GITHUB_URL", "https://github.com/jjeong4335/finrecon")
+        default_factory=lambda: _env("GITHUB_URL", "https://github.com/jjeong4335/payment-reconciliation-automation")
     )
     # Live-mode credentials (never committed; see .env.example)
     qbo_client_id: str = field(default_factory=lambda: _env("QBO_CLIENT_ID", ""))

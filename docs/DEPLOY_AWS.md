@@ -52,7 +52,7 @@ sudo mkdir -p /usr/local/lib/docker/cli-plugins
 sudo curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-linux-$(uname -m) \
      -o /usr/local/lib/docker/cli-plugins/docker-compose && sudo chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
 # log out and back in, then:
-git clone https://github.com/jjeong4335/finrecon && cd finrecon
+git clone https://github.com/jjeong4335/payment-reconciliation-automation && cd payment-reconciliation-automation
 cp .env.example .env && nano .env      # POSTGRES_PASSWORD, DASHBOARD_DB_PASSWORD, DOMAIN, GITHUB_URL
 docker compose up -d --build
 docker compose logs pipeline            # should end with the scenario-validation line

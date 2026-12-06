@@ -13,7 +13,6 @@
 | **What** | Pulls QuickBooks, Stripe and ad-platform data for 3 clients × 15 locations, maps external IDs to internal ones, validates completeness and reconciles the systems, with every exception explained |
 | **Stack** | Python 3.12, PostgreSQL 16, explicit SQL (no ORM), Django, FastAPI (mock API), Docker Compose, AWS EC2 + Caddy, GitHub Actions |
 | **Results** | 27 / 27 scenarios and 226 / 226 items match the ground truth with 0 false positives and 0 missed exceptions · 1,067,371 real retail rows loaded in 73 s with nothing dropped · 88 tests on SQLite and PostgreSQL in CI |
-| **Live demo** | [3-229-13-33.sslip.io](https://3-229-13-33.sslip.io) |
 
 
 A small, correct data system that pulls accounting records (QuickBooks Online), payment-processing records (Stripe)
@@ -22,7 +21,7 @@ IDs, validates completeness, reconciles the systems against each other, and expl
 A separate module loads **1.07 million real public retail transactions** (UCI Online Retail II) to show the same
 discipline on messy real-world data.
 
-**Live demo:** [3-229-13-33.sslip.io](https://3-229-13-33.sslip.io) (AWS EC2, served from the QuickBooks + Stripe sandbox snapshot) · **Start here:** [exceptions](https://3-229-13-33.sslip.io/reconciliation/) · **Static snapshot:** `python -m finrecon.pipeline report`
+**Static snapshot:** `python -m finrecon.pipeline report`
 
 ```bash
 git clone https://github.com/jjeong4335/payment-reconciliation-automation && cd payment-reconciliation-automation

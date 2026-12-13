@@ -1,6 +1,6 @@
 .env
 .secrets/
-data/
+/data/
 reports/
 __pycache__/
 *.pyc

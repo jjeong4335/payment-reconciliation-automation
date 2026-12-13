@@ -1,0 +1,7 @@
+status,tier,why_it_matters
+MISSING_IN_QBO,1,Cash received but not recorded: AR overstated
+UNRECORDED_REFUND,1,Refund not in the books: revenue and cash overstated
+MISSING_IN_STRIPE,1,"Recorded as received, no processor record: cash may not exist"
+AMOUNT_MISMATCH,2,Books and processor disagree on the amount
+DUPLICATE,2,Extra record of one payment: unapplied credit to clean up
+NEEDS_REVIEW,3,Ambiguous or contradictory: a person must decide

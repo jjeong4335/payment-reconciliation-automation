@@ -1,0 +1,152 @@
+record_type,source,source_record_id,client,location,status,is_exception,match_method,amount_cents,counterpart_amount_cents,diff_cents,currency,record_date,reason
+invoice,qbo,145,Harbor Fitness Co.,Hoboken,MATCHED,0,allocation,257940,257940,0,USD,2026-08-01,"Fully paid: $2,579.40 applied from QBO payment(s) 200."
+invoice,qbo,149,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,allocation,266360,266360,0,USD,2026-08-01,"Fully paid: $2,663.60 applied from QBO payment(s) 202."
+invoice,qbo,153,Harbor Fitness Co.,Astoria,MATCHED,0,allocation,273115,273115,0,USD,2026-08-01,"Fully paid: $2,731.15 applied from QBO payment(s) 204."
+invoice,qbo,157,Harbor Fitness Co.,Park Slope,MATCHED,0,allocation,257273,257273,0,USD,2026-08-01,"Fully paid: $2,572.73 applied from QBO payment(s) 206."
+invoice,qbo,161,Harbor Fitness Co.,Williamsburg,MATCHED,0,allocation,269807,269807,0,USD,2026-08-01,"Fully paid: $2,698.07 applied from QBO payment(s) 209."
+invoice,qbo,165,Maple Leaf Dental Group,Stamford,MATCHED,0,allocation,235421,235421,0,USD,2026-08-01,"Fully paid: $2,354.21 applied from QBO payment(s) 211."
+invoice,qbo,169,Maple Leaf Dental Group,White Plains,MATCHED,0,allocation,249804,249804,0,USD,2026-08-01,"Fully paid: $2,498.04 applied from QBO payment(s) 213."
+invoice,qbo,173,Maple Leaf Dental Group,Yonkers,MATCHED,0,allocation,248210,248210,0,USD,2026-08-01,"Fully paid: $2,482.10 applied from QBO payment(s) 215."
+invoice,qbo,177,Maple Leaf Dental Group,New Rochelle,MATCHED,0,allocation,282345,282345,0,USD,2026-08-01,"Fully paid: $2,823.45 applied from QBO payment(s) 217."
+invoice,qbo,180,Sunbeam Pizza Franchise,Newark,MATCHED,0,allocation,266668,266668,0,USD,2026-08-01,"Fully paid: $2,666.68 applied from QBO payment(s) 219."
+invoice,qbo,184,Sunbeam Pizza Franchise,Paterson,MATCHED,0,allocation,250023,250023,0,USD,2026-08-01,"Fully paid: $2,500.23 applied from QBO payment(s) 221."
+invoice,qbo,188,Sunbeam Pizza Franchise,Edison,MATCHED,0,allocation,287177,287177,0,USD,2026-08-01,"Fully paid: $2,871.77 applied from QBO payment(s) 223."
+invoice,qbo,192,Sunbeam Pizza Franchise,Hackensack,MATCHED,0,allocation,263341,263341,0,USD,2026-08-01,"Fully paid: $2,633.41 applied from QBO payment(s) 225."
+invoice,qbo,196,Sunbeam Pizza Franchise,Montclair,MATCHED,0,allocation,281841,281841,0,USD,2026-08-01,"Fully paid: $2,818.41 applied from QBO payment(s) 228."
+invoice,qbo,146,Harbor Fitness Co.,Hoboken,MATCHED,0,allocation,260635,260635,0,USD,2026-09-01,"Fully paid: $2,606.35 applied from QBO payment(s) 201."
+invoice,qbo,150,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,allocation,258975,258975,0,USD,2026-09-01,"Fully paid: $2,589.75 applied from QBO payment(s) 203."
+invoice,qbo,154,Harbor Fitness Co.,Astoria,MATCHED,0,allocation,266129,266129,0,USD,2026-09-01,"Fully paid: $2,661.29 applied from QBO payment(s) 205."
+invoice,qbo,158,Harbor Fitness Co.,Park Slope,MATCHED,0,allocation,256148,256148,0,USD,2026-09-01,"Fully paid: $2,561.48 applied from QBO payment(s) 207."
+invoice,qbo,162,Harbor Fitness Co.,Williamsburg,MATCHED,0,allocation,262705,262705,0,USD,2026-09-01,"Fully paid: $2,627.05 applied from QBO payment(s) 210."
+invoice,qbo,166,Maple Leaf Dental Group,Stamford,MATCHED,0,allocation,246168,246168,0,USD,2026-09-01,"Fully paid: $2,461.68 applied from QBO payment(s) 212."
+invoice,qbo,170,Maple Leaf Dental Group,White Plains,MATCHED,0,allocation,261749,261749,0,USD,2026-09-01,"Fully paid: $2,617.49 applied from QBO payment(s) 214."
+invoice,qbo,174,Maple Leaf Dental Group,Yonkers,MATCHED,0,allocation,253611,253611,0,USD,2026-09-01,"Fully paid: $2,536.11 applied from QBO payment(s) 216."
+invoice,qbo,178,Maple Leaf Dental Group,New Rochelle,MATCHED,0,allocation,243965,243965,0,USD,2026-09-01,"Fully paid: $2,439.65 applied from QBO payment(s) 218."
+invoice,qbo,181,Sunbeam Pizza Franchise,Newark,MATCHED,0,allocation,251817,251817,0,USD,2026-09-01,"Fully paid: $2,518.17 applied from QBO payment(s) 220."
+invoice,qbo,185,Sunbeam Pizza Franchise,Paterson,MATCHED,0,allocation,259894,259894,0,USD,2026-09-01,"Fully paid: $2,598.94 applied from QBO payment(s) 222."
+invoice,qbo,189,Sunbeam Pizza Franchise,Edison,MATCHED,0,allocation,287648,287648,0,USD,2026-09-01,"Fully paid: $2,876.48 applied from QBO payment(s) 224."
+invoice,qbo,193,Sunbeam Pizza Franchise,Hackensack,MATCHED,0,allocation,276605,276605,0,USD,2026-09-01,"Fully paid: $2,766.05 applied from QBO payment(s) 226."
+invoice,qbo,197,Sunbeam Pizza Franchise,Montclair,MATCHED,0,allocation,265679,265679,0,USD,2026-09-01,"Fully paid: $2,656.79 applied from QBO payment(s) 229."
+invoice,qbo,147,Harbor Fitness Co.,Hoboken,PARTIAL,0,allocation,257668,103067,154601,USD,2026-10-01,"Partially paid: $1,030.67 of $2,576.68 applied (230); $1,546.01 open. 30 days past due."
+invoice,qbo,151,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,allocation,241313,241313,0,USD,2026-10-01,"Fully paid: $2,413.13 applied from QBO payment(s) 231,232."
+invoice,qbo,155,Harbor Fitness Co.,Astoria,MATCHED,0,allocation,236093,236093,0,USD,2026-10-01,"Fully paid: $2,360.93 applied from QBO payment(s) 233."
+invoice,qbo,159,Harbor Fitness Co.,Park Slope,MATCHED,0,allocation,243800,243800,0,USD,2026-10-01,"Fully paid: $2,438.00 applied from QBO payment(s) 208."
+invoice,qbo,163,Harbor Fitness Co.,Williamsburg,PARTIAL,0,allocation,231008,226508,4500,USD,2026-10-01,"Partially paid: $2,265.08 of $2,310.08 applied (234); $45.00 open. 30 days past due."
+invoice,qbo,167,Maple Leaf Dental Group,Stamford,OPEN_AR,0,,234833,0,234833,USD,2026-10-01,"Unpaid invoice: $2,348.33 open. 30 days past due. Note: Stripe payment pi_3UgEcjDIXzmwTQX10y7oXGel references this invoice but is not in QBO."
+invoice,qbo,171,Maple Leaf Dental Group,White Plains,MATCHED,0,allocation,243902,243902,0,USD,2026-10-01,"Fully paid: $2,439.02 applied from QBO payment(s) 235."
+invoice,qbo,175,Maple Leaf Dental Group,Yonkers,MATCHED,0,allocation,272656,272656,0,USD,2026-10-01,"Fully paid: $2,726.56 applied from QBO payment(s) 236."
+invoice,qbo,179,Maple Leaf Dental Group,New Rochelle,MATCHED,0,allocation,236098,236098,0,USD,2026-10-01,"Fully paid: $2,360.98 applied from QBO payment(s) 238."
+invoice,qbo,182,Sunbeam Pizza Franchise,Newark,MATCHED,0,allocation,249069,249069,0,USD,2026-10-01,"Fully paid: $2,490.69 applied from QBO payment(s) 239."
+invoice,qbo,186,Sunbeam Pizza Franchise,Paterson,MATCHED,0,allocation,268549,268549,0,USD,2026-10-01,"Fully paid: $2,685.49 applied from QBO payment(s) 240."
+invoice,qbo,190,Sunbeam Pizza Franchise,Edison,MATCHED,0,allocation,234025,234025,0,USD,2026-10-01,"Fully paid: $2,340.25 applied from QBO payment(s) 244."
+invoice,qbo,194,Sunbeam Pizza Franchise,Hackensack,MATCHED,0,allocation,288619,288619,0,USD,2026-10-01,"Fully paid: $2,886.19 applied from QBO payment(s) 227."
+invoice,qbo,198,Sunbeam Pizza Franchise,Montclair,OPEN_AR,0,,273793,0,273793,USD,2026-10-01,"Unpaid invoice: $2,737.93 open. 30 days past due. Note: Stripe payment pi_3UgEcoDIXzmwTQX10V43lTTU references this invoice but is not in QBO."
+invoice,qbo,148,Harbor Fitness Co.,Hoboken,OPEN_AR,0,,259606,0,259606,USD,2026-11-01,"Unpaid invoice: $2,596.06 open. Due 2026-12-01 (not yet due)."
+invoice,qbo,152,Harbor Fitness Co.,Jersey City Heights,OPEN_AR,0,,260158,0,260158,USD,2026-11-01,"Unpaid invoice: $2,601.58 open. Due 2026-12-01 (not yet due)."
+invoice,qbo,156,Harbor Fitness Co.,Astoria,MATCHED,0,allocation,264827,264827,0,USD,2026-11-01,"Fully paid: $2,648.27 applied from QBO payment(s) 233."
+invoice,qbo,160,Harbor Fitness Co.,Park Slope,MATCHED,0,allocation,252663,252663,0,USD,2026-11-01,"Fully paid: $2,526.63 applied from QBO payment(s) 242."
+invoice,qbo,164,Harbor Fitness Co.,Williamsburg,OPEN_AR,0,,255074,0,255074,USD,2026-11-01,"Unpaid invoice: $2,550.74 open. Due 2026-12-01 (not yet due)."
+invoice,qbo,168,Maple Leaf Dental Group,Stamford,OPEN_AR,0,,263183,0,263183,USD,2026-11-01,"Unpaid invoice: $2,631.83 open. Due 2026-12-01 (not yet due)."
+invoice,qbo,172,Maple Leaf Dental Group,White Plains,OPEN_AR,0,,245524,0,245524,USD,2026-11-01,"Unpaid invoice: $2,455.24 open. Due 2026-12-01 (not yet due)."
+invoice,qbo,176,Maple Leaf Dental Group,Yonkers,OPEN_AR,0,,254419,0,254419,USD,2026-11-01,"Unpaid invoice: $2,544.19 open. Due 2026-12-01 (not yet due)."
+invoice,qbo,183,Sunbeam Pizza Franchise,Newark,MATCHED,0,allocation,265743,265743,0,USD,2026-11-01,"Fully paid: $2,657.43 applied from QBO payment(s) 246."
+invoice,qbo,187,Sunbeam Pizza Franchise,Paterson,OPEN_AR,0,,265709,0,265709,USD,2026-11-01,"Unpaid invoice: $2,657.09 open. Due 2026-12-01 (not yet due)."
+invoice,qbo,191,Sunbeam Pizza Franchise,Edison,OPEN_AR,0,,263503,0,263503,USD,2026-11-01,"Unpaid invoice: $2,635.03 open. Due 2026-12-01 (not yet due)."
+invoice,qbo,195,Sunbeam Pizza Franchise,Hackensack,OPEN_AR,0,,279310,0,279310,USD,2026-11-01,"Unpaid invoice: $2,793.10 open. Due 2026-12-01 (not yet due)."
+invoice,qbo,199,Sunbeam Pizza Franchise,Montclair,OPEN_AR,0,,264198,0,264198,USD,2026-11-01,"Unpaid invoice: $2,641.98 open. Due 2026-12-01 (not yet due)."
+qbo_payment,qbo,215,Maple Leaf Dental Group,Yonkers,MATCHED,0,exact_id,248210,248210,0,USD,2026-08-09,Exact match: memo references pi_3UgEcTDIXzmwTQX10LrvEfZe with the same amount.
+qbo_payment,qbo,211,Maple Leaf Dental Group,Stamford,MATCHED,0,exact_id,235421,235421,0,USD,2026-08-10,Exact match: memo references pi_3UgEcPDIXzmwTQX10cJAVGee with the same amount.
+qbo_payment,qbo,217,Maple Leaf Dental Group,New Rochelle,MATCHED,0,exact_id,282345,282345,0,USD,2026-08-11,Exact match: memo references pi_3UgEcUDIXzmwTQX10t9lSgq0 with the same amount.
+qbo_payment,qbo,206,Harbor Fitness Co.,Park Slope,MATCHED,0,exact_id,257273,257273,0,USD,2026-08-12,Exact match: memo references pi_3UgEcLDIXzmwTQX10M2Ksfij with the same amount.
+qbo_payment,qbo,209,Harbor Fitness Co.,Williamsburg,MATCHED,0,exact_id,269807,269807,0,USD,2026-08-14,Exact match: memo references pi_3UgEcODIXzmwTQX11fm73Y1H with the same amount.
+qbo_payment,qbo,228,Sunbeam Pizza Franchise,Montclair,MATCHED,0,exact_id,281841,281841,0,USD,2026-08-16,Exact match: memo references pi_3UgEcdDIXzmwTQX11tS5zMB6 with the same amount.
+qbo_payment,qbo,213,Maple Leaf Dental Group,White Plains,MATCHED,0,exact_id,249804,249804,0,USD,2026-08-18,Exact match: memo references pi_3UgEcRDIXzmwTQX11ce61Lcn with the same amount.
+qbo_payment,qbo,223,Sunbeam Pizza Franchise,Edison,MATCHED,0,exact_id,287177,287177,0,USD,2026-08-18,Exact match: memo references pi_3UgEcZDIXzmwTQX10uMt1y4T with the same amount.
+qbo_payment,qbo,200,Harbor Fitness Co.,Hoboken,MATCHED,0,exact_id,257940,257940,0,USD,2026-08-19,Exact match: memo references pi_3UgEcGDIXzmwTQX10q1xbmox with the same amount.
+qbo_payment,qbo,202,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,exact_id,266360,266360,0,USD,2026-08-21,Exact match: memo references pi_3UgEcIDIXzmwTQX10aWnjCn4 with the same amount.
+qbo_payment,qbo,219,Sunbeam Pizza Franchise,Newark,MATCHED,0,exact_id,266668,266668,0,USD,2026-08-26,Exact match: memo references pi_3UgEcWDIXzmwTQX10POLJlth with the same amount.
+qbo_payment,qbo,204,Harbor Fitness Co.,Astoria,MATCHED,0,exact_id,273115,273115,0,USD,2026-08-28,Exact match: memo references pi_3UgEcJDIXzmwTQX11GnPSy16 with the same amount.
+qbo_payment,qbo,221,Sunbeam Pizza Franchise,Paterson,MATCHED,0,exact_id,250023,250023,0,USD,2026-08-28,Exact match: memo references pi_3UgEcYDIXzmwTQX10u5YPhe5 with the same amount.
+qbo_payment,qbo,225,Sunbeam Pizza Franchise,Hackensack,MATCHED,0,exact_id,263341,263341,0,USD,2026-08-28,Exact match: memo references pi_3UgEcbDIXzmwTQX10YmtRdOx with the same amount.
+qbo_payment,qbo,226,Sunbeam Pizza Franchise,Hackensack,MATCHED,0,exact_id,276605,276605,0,USD,2026-09-08,Exact match: memo references pi_3UgEccDIXzmwTQX10zlTE9iX with the same amount.
+qbo_payment,qbo,224,Sunbeam Pizza Franchise,Edison,MATCHED,0,exact_id,287648,287648,0,USD,2026-09-10,Exact match: memo references pi_3UgEcaDIXzmwTQX10Sf1UuWM with the same amount.
+qbo_payment,qbo,214,Maple Leaf Dental Group,White Plains,MATCHED,0,exact_id,261749,261749,0,USD,2026-09-12,Exact match: memo references pi_3UgEcSDIXzmwTQX10Jb9KxxM with the same amount.
+qbo_payment,qbo,201,Harbor Fitness Co.,Hoboken,MATCHED,0,exact_id,260635,260635,0,USD,2026-09-13,Exact match: memo references pi_3UgEcHDIXzmwTQX11W2cvX59 with the same amount.
+qbo_payment,qbo,210,Harbor Fitness Co.,Williamsburg,MATCHED,0,exact_id,262705,262705,0,USD,2026-09-14,Exact match: memo references pi_3UgEcPDIXzmwTQX11TH9x2sP with the same amount.
+qbo_payment,qbo,220,Sunbeam Pizza Franchise,Newark,MATCHED,0,exact_id,251817,251817,0,USD,2026-09-17,Exact match: memo references pi_3UgEcXDIXzmwTQX11fEP5Phc with the same amount.
+qbo_payment,qbo,229,Sunbeam Pizza Franchise,Montclair,MATCHED,0,exact_id,265679,265679,0,USD,2026-09-17,Exact match: memo references pi_3UgEceDIXzmwTQX11rhxdkvv with the same amount.
+qbo_payment,qbo,218,Maple Leaf Dental Group,New Rochelle,MATCHED,0,exact_id,243965,243965,0,USD,2026-09-19,Exact match: memo references pi_3UgEcVDIXzmwTQX11csnDObs with the same amount.
+qbo_payment,qbo,216,Maple Leaf Dental Group,Yonkers,MATCHED,0,exact_id,253611,253611,0,USD,2026-09-20,Exact match: memo references pi_3UgEcTDIXzmwTQX10Rc2FahD with the same amount.
+qbo_payment,qbo,205,Harbor Fitness Co.,Astoria,MATCHED,0,exact_id,266129,266129,0,USD,2026-09-21,Exact match: memo references pi_3UgEcKDIXzmwTQX11zlbTgrY with the same amount.
+qbo_payment,qbo,207,Harbor Fitness Co.,Park Slope,MATCHED,0,exact_id,256148,256148,0,USD,2026-09-23,Exact match: memo references pi_3UgEcMDIXzmwTQX113Rm82RW with the same amount.
+qbo_payment,qbo,212,Maple Leaf Dental Group,Stamford,MATCHED,0,exact_id,246168,246168,0,USD,2026-09-24,Exact match: memo references pi_3UgEcQDIXzmwTQX10fSlcrEQ with the same amount.
+qbo_payment,qbo,222,Sunbeam Pizza Franchise,Paterson,MATCHED,0,exact_id,259894,259894,0,USD,2026-09-27,Exact match: memo references pi_3UgEcZDIXzmwTQX11WMi1dab with the same amount.
+qbo_payment,qbo,203,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,exact_id,258975,258975,0,USD,2026-09-28,Exact match: memo references pi_3UgEcIDIXzmwTQX11cTCHUwQ with the same amount.
+qbo_payment,qbo,239,Sunbeam Pizza Franchise,Newark,MATCHED,0,exact_id,249069,249069,0,USD,2026-10-10,Exact match: memo references pi_3UgEclDIXzmwTQX10O94R2XU with the same amount.
+qbo_payment,qbo,238,Maple Leaf Dental Group,New Rochelle,MATCHED,0,exact_id,236098,236098,0,USD,2026-10-11,Exact match: memo references pi_3UgEclDIXzmwTQX108CQVSgF with the same amount.
+qbo_payment,qbo,208,Harbor Fitness Co.,Park Slope,MATCHED,0,exact_id,243800,243800,0,USD,2026-10-13,Exact match: memo references pi_3UgEcNDIXzmwTQX11cIT4iYr with the same amount.
+qbo_payment,qbo,231,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,exact_id,120656,120656,0,USD,2026-10-13,Exact match: memo references pi_3UgEcgDIXzmwTQX106D6o0MQ with the same amount.
+qbo_payment,qbo,243,Sunbeam Pizza Franchise,Edison,DUPLICATE,1,exact_id,224025,234025,-10000,USD,2026-10-14,"Extra QBO record of Stripe payment pi_3UgEcpDIXzmwTQX11fnezdjX; the matching record is QBO payment 244. Its amount ($2,240.25) also differs from Stripe ($2,340.25). $2,240.25 sits unapplied."
+qbo_payment,qbo,236,Maple Leaf Dental Group,Yonkers,MATCHED,0,exact_id,272656,272656,0,USD,2026-10-15,Exact match: memo references pi_3UgEckDIXzmwTQX10XvOOL6c with the same amount.
+qbo_payment,qbo,237,Maple Leaf Dental Group,Yonkers,DUPLICATE,1,exact_id,272656,272656,0,USD,2026-10-15,"Extra QBO record of Stripe payment pi_3UgEckDIXzmwTQX10XvOOL6c; the matching record is QBO payment 236. $2,726.56 sits unapplied."
+qbo_payment,qbo,244,Sunbeam Pizza Franchise,Edison,MATCHED,0,exact_id,234025,234025,0,USD,2026-10-15,Exact match: memo references pi_3UgEcpDIXzmwTQX11fnezdjX with the same amount.
+qbo_payment,qbo,227,Sunbeam Pizza Franchise,Hackensack,MATCHED,0,exact_id,288619,288619,0,USD,2026-10-16,Exact match: memo references pi_3UgEccDIXzmwTQX10ocr1HbB with the same amount.
+qbo_payment,qbo,230,Harbor Fitness Co.,Hoboken,MATCHED,0,exact_id,103067,103067,0,USD,2026-10-16,Exact match: memo references pi_3UgEcfDIXzmwTQX11KA5n7OE with the same amount.
+qbo_payment,qbo,240,Sunbeam Pizza Franchise,Paterson,MATCHED,0,candidate,268549,268549,0,USD,2026-10-17,"Candidate match: no Stripe ID in the memo, but exactly one Stripe payment for this client has the same amount within 3 days (2026-10-16 vs 2026-10-17)."
+qbo_payment,qbo,235,Maple Leaf Dental Group,White Plains,NON_STRIPE_PAYMENT,0,,243902,,,USD,2026-10-18,Paid by Check (ref 10482). No Stripe record is expected.
+qbo_payment,qbo,234,Harbor Fitness Co.,Williamsburg,AMOUNT_MISMATCH,1,exact_id,226508,231008,-4500,USD,2026-10-19,"Stripe collected $2,310.08 but QBO recorded $2,265.08 (difference $45.00)."
+qbo_payment,qbo,241,Sunbeam Pizza Franchise,,NEEDS_REVIEW,1,candidate,50000,,,USD,2026-10-22,Ambiguous: 2 Stripe payments of $500.00 for this client within 3 days could be this QBO entry. A person must choose.
+qbo_payment,qbo,232,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,exact_id,120657,120657,0,USD,2026-10-27,Exact match: memo references pi_3UgEcgDIXzmwTQX11K3HYnsu with the same amount.
+qbo_payment,qbo,245,Harbor Fitness Co.,Jersey City Heights,NEEDS_REVIEW,1,candidate,75000,75000,0,USD,2026-11-04,"Only one candidate (same client and amount within 3 days), but the records contradict each other: Stripe records location Williamsburg but QBO records Jersey City Heights. Not auto-matched."
+qbo_payment,qbo,242,Harbor Fitness Co.,Park Slope,MISSING_IN_STRIPE,1,,252663,,,USD,2026-11-10,"QBO card payment references pi_3Qx9GhostNotInStripe0000, which does not exist in Stripe (e.g. a declined payment recorded as received). Cash may not have been collected."
+qbo_payment,qbo,233,Harbor Fitness Co.,Astoria,MATCHED,0,exact_id,500920,500920,0,USD,2026-11-13,Exact match: memo references pi_3UgEchDIXzmwTQX10q5ennjV with the same amount.
+qbo_payment,qbo,246,Sunbeam Pizza Franchise,Newark,NEEDS_REVIEW,1,candidate,265743,265743,0,USD,2026-11-21,"Only one candidate (same client and amount within 3 days), but the records contradict each other: Stripe says it paid SP-NEWA-2609 but QBO applied it to SP-NEWA-2610. Not auto-matched."
+qbo_refund,qbo,247,Sunbeam Pizza Franchise,Newark,MATCHED,0,exact_id,15000,15000,0,USD,2026-10-23,Refund recorded in QBO as refund receipt 247.
+stripe_payment,stripe,pi_3UgEcTDIXzmwTQX10LrvEfZe,Maple Leaf Dental Group,Yonkers,MATCHED,0,exact_id,248210,248210,0,USD,2026-08-08,Exact match: QBO payment 215 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcPDIXzmwTQX10cJAVGee,Maple Leaf Dental Group,Stamford,MATCHED,0,exact_id,235421,235421,0,USD,2026-08-09,Exact match: QBO payment 211 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcUDIXzmwTQX10t9lSgq0,Maple Leaf Dental Group,New Rochelle,MATCHED,0,exact_id,282345,282345,0,USD,2026-08-10,Exact match: QBO payment 217 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcLDIXzmwTQX10M2Ksfij,Harbor Fitness Co.,Park Slope,MATCHED,0,exact_id,257273,257273,0,USD,2026-08-11,Exact match: QBO payment 206 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcODIXzmwTQX11fm73Y1H,Harbor Fitness Co.,Williamsburg,MATCHED,0,exact_id,269807,269807,0,USD,2026-08-13,Exact match: QBO payment 209 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcdDIXzmwTQX11tS5zMB6,Sunbeam Pizza Franchise,Montclair,MATCHED,0,exact_id,281841,281841,0,USD,2026-08-15,Exact match: QBO payment 228 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcRDIXzmwTQX11ce61Lcn,Maple Leaf Dental Group,White Plains,MATCHED,0,exact_id,249804,249804,0,USD,2026-08-17,Exact match: QBO payment 213 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcZDIXzmwTQX10uMt1y4T,Sunbeam Pizza Franchise,Edison,MATCHED,0,exact_id,287177,287177,0,USD,2026-08-17,Exact match: QBO payment 223 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcGDIXzmwTQX10q1xbmox,Harbor Fitness Co.,Hoboken,MATCHED,0,exact_id,257940,257940,0,USD,2026-08-18,Exact match: QBO payment 200 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcIDIXzmwTQX10aWnjCn4,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,exact_id,266360,266360,0,USD,2026-08-20,Exact match: QBO payment 202 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcWDIXzmwTQX10POLJlth,Sunbeam Pizza Franchise,Newark,MATCHED,0,exact_id,266668,266668,0,USD,2026-08-25,Exact match: QBO payment 219 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcJDIXzmwTQX11GnPSy16,Harbor Fitness Co.,Astoria,MATCHED,0,exact_id,273115,273115,0,USD,2026-08-27,Exact match: QBO payment 204 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcYDIXzmwTQX10u5YPhe5,Sunbeam Pizza Franchise,Paterson,MATCHED,0,exact_id,250023,250023,0,USD,2026-08-27,Exact match: QBO payment 221 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcbDIXzmwTQX10YmtRdOx,Sunbeam Pizza Franchise,Hackensack,MATCHED,0,exact_id,263341,263341,0,USD,2026-08-27,Exact match: QBO payment 225 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEccDIXzmwTQX10zlTE9iX,Sunbeam Pizza Franchise,Hackensack,MATCHED,0,exact_id,276605,276605,0,USD,2026-09-07,Exact match: QBO payment 226 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcaDIXzmwTQX10Sf1UuWM,Sunbeam Pizza Franchise,Edison,MATCHED,0,exact_id,287648,287648,0,USD,2026-09-09,Exact match: QBO payment 224 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcSDIXzmwTQX10Jb9KxxM,Maple Leaf Dental Group,White Plains,MATCHED,0,exact_id,261749,261749,0,USD,2026-09-11,Exact match: QBO payment 214 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcHDIXzmwTQX11W2cvX59,Harbor Fitness Co.,Hoboken,MATCHED,0,exact_id,260635,260635,0,USD,2026-09-12,Exact match: QBO payment 201 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcPDIXzmwTQX11TH9x2sP,Harbor Fitness Co.,Williamsburg,MATCHED,0,exact_id,262705,262705,0,USD,2026-09-13,Exact match: QBO payment 210 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcXDIXzmwTQX11fEP5Phc,Sunbeam Pizza Franchise,Newark,MATCHED,0,exact_id,251817,251817,0,USD,2026-09-16,Exact match: QBO payment 220 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEceDIXzmwTQX11rhxdkvv,Sunbeam Pizza Franchise,Montclair,MATCHED,0,exact_id,265679,265679,0,USD,2026-09-16,Exact match: QBO payment 229 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcVDIXzmwTQX11csnDObs,Maple Leaf Dental Group,New Rochelle,MATCHED,0,exact_id,243965,243965,0,USD,2026-09-18,Exact match: QBO payment 218 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcTDIXzmwTQX10Rc2FahD,Maple Leaf Dental Group,Yonkers,MATCHED,0,exact_id,253611,253611,0,USD,2026-09-19,Exact match: QBO payment 216 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcKDIXzmwTQX11zlbTgrY,Harbor Fitness Co.,Astoria,MATCHED,0,exact_id,266129,266129,0,USD,2026-09-20,Exact match: QBO payment 205 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcMDIXzmwTQX113Rm82RW,Harbor Fitness Co.,Park Slope,MATCHED,0,exact_id,256148,256148,0,USD,2026-09-22,Exact match: QBO payment 207 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcQDIXzmwTQX10fSlcrEQ,Maple Leaf Dental Group,Stamford,MATCHED,0,exact_id,246168,246168,0,USD,2026-09-23,Exact match: QBO payment 212 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcZDIXzmwTQX11WMi1dab,Sunbeam Pizza Franchise,Paterson,MATCHED,0,exact_id,259894,259894,0,USD,2026-09-26,Exact match: QBO payment 222 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcIDIXzmwTQX11cTCHUwQ,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,exact_id,258975,258975,0,USD,2026-09-27,Exact match: QBO payment 203 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEclDIXzmwTQX10O94R2XU,Sunbeam Pizza Franchise,Newark,MATCHED,0,exact_id,249069,249069,0,USD,2026-10-09,Exact match: QBO payment 239 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEclDIXzmwTQX108CQVSgF,Maple Leaf Dental Group,New Rochelle,MATCHED,0,exact_id,236098,236098,0,USD,2026-10-10,Exact match: QBO payment 238 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcNDIXzmwTQX11cIT4iYr,Harbor Fitness Co.,Park Slope,MATCHED,0,exact_id,243800,243800,0,USD,2026-10-12,Exact match: QBO payment 208 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcgDIXzmwTQX106D6o0MQ,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,exact_id,120656,120656,0,USD,2026-10-12,Exact match: QBO payment 231 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcpDIXzmwTQX11fnezdjX,Sunbeam Pizza Franchise,Edison,MATCHED,0,exact_id,234025,234025,0,USD,2026-10-13,Exact match: QBO payment 244 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEckDIXzmwTQX10XvOOL6c,Maple Leaf Dental Group,Yonkers,MATCHED,0,exact_id,272656,272656,0,USD,2026-10-14,Exact match: QBO payment 236 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEccDIXzmwTQX10ocr1HbB,Sunbeam Pizza Franchise,Hackensack,MATCHED,0,exact_id,288619,288619,0,USD,2026-10-15,Exact match: QBO payment 227 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcfDIXzmwTQX11KA5n7OE,Harbor Fitness Co.,Hoboken,MATCHED,0,exact_id,103067,103067,0,USD,2026-10-15,Exact match: QBO payment 230 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcmDIXzmwTQX10sTxN9Ox,Sunbeam Pizza Franchise,Paterson,MATCHED,0,candidate,268549,268549,0,USD,2026-10-16,"Candidate match: no Stripe ID in the memo, but exactly one Stripe payment for this client has the same amount within 3 days (2026-10-16 vs 2026-10-17)."
+stripe_payment,stripe,pi_3UgEciDIXzmwTQX11QCeyJRI,Harbor Fitness Co.,Williamsburg,AMOUNT_MISMATCH,1,exact_id,231008,226508,4500,USD,2026-10-18,"Stripe collected $2,310.08 but QBO recorded $2,265.08 (difference $45.00)."
+stripe_payment,stripe,pi_3UgEcjDIXzmwTQX10y7oXGel,Maple Leaf Dental Group,Stamford,MISSING_IN_QBO,1,,234833,,,USD,2026-10-20,"Stripe collected $2,348.33 41 days ago, but no QBO payment records it. Stripe metadata says it paid invoice ML-STAM-2609. Cash received but AR not reduced."
+stripe_payment,stripe,pi_3UgEcnDIXzmwTQX102maYKlQ,Sunbeam Pizza Franchise,Edison,NEEDS_REVIEW,1,candidate,50000,,,USD,2026-10-21,One of several identical Stripe payments that could match QBO payment 241; not auto-matched.
+stripe_payment,stripe,pi_3UgEcoDIXzmwTQX107qSjijT,Sunbeam Pizza Franchise,Hackensack,NEEDS_REVIEW,1,candidate,50000,,,USD,2026-10-22,One of several identical Stripe payments that could match QBO payment 241; not auto-matched.
+stripe_payment,stripe,pi_3UgEcgDIXzmwTQX11K3HYnsu,Harbor Fitness Co.,Jersey City Heights,MATCHED,0,exact_id,120657,120657,0,USD,2026-10-26,Exact match: QBO payment 232 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcqDIXzmwTQX10hA8wiku,Harbor Fitness Co.,Williamsburg,NEEDS_REVIEW,1,candidate,75000,75000,0,USD,2026-11-03,"Only one candidate (same client and amount within 3 days), but the records contradict each other: Stripe records location Williamsburg but QBO records Jersey City Heights. Not auto-matched."
+stripe_payment,stripe,pi_3UgEchDIXzmwTQX10q5ennjV,Harbor Fitness Co.,Astoria,MATCHED,0,exact_id,500920,500920,0,USD,2026-11-12,Exact match: QBO payment 233 records this Stripe ID for the same amount.
+stripe_payment,stripe,pi_3UgEcrDIXzmwTQX109zgHRRk,Sunbeam Pizza Franchise,Newark,NEEDS_REVIEW,1,candidate,265743,265743,0,USD,2026-11-20,"Only one candidate (same client and amount within 3 days), but the records contradict each other: Stripe says it paid SP-NEWA-2609 but QBO applied it to SP-NEWA-2610. Not auto-matched."
+stripe_payment,stripe,pi_3UgEcoDIXzmwTQX10V43lTTU,Sunbeam Pizza Franchise,Montclair,PENDING_SYNC,0,,273793,,,USD,2026-11-29,"Paid 1 day(s) before 2026-11-30; still inside the 2-day sync window, so not yet expected in QBO."
+stripe_refund,stripe,re_3UgEclDIXzmwTQX10clE6yEW,Sunbeam Pizza Franchise,Newark,MATCHED,0,exact_id,15000,15000,0,USD,2026-10-22,Refund recorded in QBO as refund receipt 247.
+stripe_refund,stripe,re_3UgEclDIXzmwTQX10uDXlfAg,Maple Leaf Dental Group,New Rochelle,UNRECORDED_REFUND,1,,20000,,,USD,2026-10-25,"Stripe refunded $200.00 on 2026-10-25 (payment pi_3UgEclDIXzmwTQX108CQVSgF), but QBO has no refund receipt. Revenue and cash are overstated in the books."

@@ -301,8 +301,9 @@ Exposure is the full amount, except for an amount mismatch, where only the diffe
 
 **Control totals.** Record counts and amounts are taken three independent ways for invoices, QBO payments and
 refunds, and Stripe payments and refunds: straight from the API JSON files, from the loaded staging tables,
-and as reconciled records plus records excluded as out of scope. They must agree; the export exits 1 if any
-control fails. In the workbook the report-side counts are `COUNTIF`s over the detail sheet, and in Power BI
+and as reconciled records plus records excluded as out of scope. They must agree. Outputs are staged first and only
+replace the published files when every control passes; on a failure the published report is left untouched,
+the staged files are kept under `reporting/build/failed-*` and the export exits 1. In the workbook the report-side counts are `COUNTIF`s over the detail sheet, and in Power BI
 the `Report Ties To Detail` and `Score Check Mismatches` measures recompute the same checks in DAX.
 
 | Entity | Source | Loaded | Reconciled + excluded |

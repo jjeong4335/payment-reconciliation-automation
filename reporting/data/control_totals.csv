@@ -1,0 +1,6 @@
+entity,source_file,source_n,source_cents,loaded_n,loaded_cents,report_n,report_cents,excluded_n,excluded_cents,passed
+invoice,qbo/Invoice.json,86,15259810,86,15259810,55,14246396,31,1013414,True
+qbo_payment,qbo/Payment.json,63,12064928,63,12064928,47,11589666,16,475262,True
+qbo_refund,qbo/RefundReceipt.json,2,23750,2,23750,1,15000,1,8750,True
+stripe_payment,stripe/payment_intents.json (succeeded),46,11159546,46,11159546,46,11159546,0,0,True
+stripe_refund,stripe/refunds.json (succeeded),2,35000,2,35000,2,35000,0,0,True

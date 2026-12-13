@@ -15,8 +15,10 @@ Control totals are taken three independent ways and must agree:
   loaded  : counted and summed in the staging tables after normalisation
   report  : records in the reconciliation output + records excluded from it
              (customers outside the client registry)
-The run exits 1 if any control fails, so a refresh never publishes a report
-whose totals do not tie back to the source.
+Outputs are written to reporting/build/staged first and moved over the
+published files only when every control passes. If one fails, the published
+report is left untouched, the staged files are kept under
+reporting/build/failed-<time>/ for diagnosis, and the run exits 1.
 """
 from __future__ import annotations
 
@@ -24,6 +26,8 @@ import argparse
 import csv
 import hashlib
 import json
+import os
+import shutil
 import sys
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
@@ -177,7 +181,31 @@ def main(argv=None) -> int:
             "controls_passed": sum(c.passed for c in ctl), "controls_total": len(ctl),
             "scenarios": f"{ev['scenarios_passed']}/{ev['scenarios_total']}"}
 
-    data = a.out / "data"
+    print(f"run {run_id}, as of {as_of}: {len(rec)} records, {len(exc)} exceptions")
+    for c in ctl:
+        print(f"  {c.entity:<15} source {c.source_n:>3} / ${c.source_cents / 100:>12,.2f}   loaded {c.loaded_n:>3}   "
+              f"report {c.report_n:>3} + excluded {c.excluded_n:>3}   {'PASS' if c.passed else 'FAIL'}")
+
+    # Everything is written to a staging folder first. Only when every control
+    # passes are the files moved over the published ones, so a failed refresh
+    # never leaves Excel or Power BI reading numbers that do not tie out.
+    staged = work / "staged"
+    shutil.rmtree(staged, ignore_errors=True)
+    published_log = a.out / "data" / "refresh_log.csv"
+    write_outputs(staged, rec, exc, ctl, meta, as_of, published_log)
+    if not all(c.passed for c in ctl):
+        failed = work / f"failed-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
+        shutil.move(str(staged), failed)
+        print(f"CONTROL TOTALS FAILED: published report left unchanged. Diagnostics: {failed}")
+        return 1
+    publish(staged, a.out)
+    print(f"Published {a.out / 'FinRecon_Reconciliation.xlsx'}\n          {a.out / 'powerbi' / 'FinRecon.pbip'}\n"
+          f"          {a.out / 'data'}/*.csv")
+    return 0
+
+
+def write_outputs(out: Path, rec, exc, ctl, meta, as_of, published_log: Path) -> None:
+    data = out / "data"
     data.mkdir(parents=True, exist_ok=True)
     rcols = ["record_type", "source", "source_record_id", "client", "location", "status", "is_exception",
              "match_method", "amount_cents", "counterpart_amount_cents", "diff_cents", "currency", "record_date", "reason"]
@@ -193,6 +221,8 @@ def main(argv=None) -> int:
                                        "high_score": HIGH_SCORE, "medium_score": MEDIUM_SCORE}],
               ["as_of", "age_weight_days", "high_score", "medium_score"])
     log = data / "refresh_log.csv"
+    if published_log.exists():
+        shutil.copy(published_log, log)
     new = not log.exists()
     with log.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(meta))
@@ -200,19 +230,19 @@ def main(argv=None) -> int:
             w.writeheader()
         w.writerow(meta)
     history = list(csv.DictReader(log.open()))
-
     from .report_excel import build_workbook
-    xlsx = a.out / "FinRecon_Reconciliation.xlsx"
-    build_workbook(xlsx, rec, exc, ctl, meta, history, as_of)
+    build_workbook(out / "FinRecon_Reconciliation.xlsx", rec, exc, ctl, meta, history, as_of)
     from .report_powerbi import write as write_pbip
-    pbip = write_pbip(a.out / "powerbi")
+    write_pbip(out / "powerbi")
 
-    print(f"run {run_id}, as of {as_of}: {len(rec)} records, {len(exc)} exceptions")
-    for c in ctl:
-        print(f"  {c.entity:<15} source {c.source_n:>3} / ${c.source_cents / 100:>12,.2f}   loaded {c.loaded_n:>3}   "
-              f"report {c.report_n:>3} + excluded {c.excluded_n:>3}   {'PASS' if c.passed else 'FAIL'}")
-    print(f"Wrote {xlsx}\n      {pbip}\n      {data}/*.csv")
-    return 0 if all(c.passed for c in ctl) else 1
+
+def publish(staged: Path, out: Path) -> None:
+    """Move each staged file over its published twin (os.replace is atomic per file)."""
+    for src in sorted(p for p in staged.rglob("*") if p.is_file()):
+        dst = out / src.relative_to(staged)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(src, dst)
+    shutil.rmtree(staged, ignore_errors=True)
 
 
 if __name__ == "__main__":

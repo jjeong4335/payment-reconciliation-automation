@@ -69,3 +69,22 @@ def test_refresh_log_appends(built):
     assert R.main(["--out", str(built)]) == 0
     rows = list(csv.DictReader((built / "data" / "refresh_log.csv").open()))
     assert len(rows) == 2 and rows[0]["snapshot_sha256"] == rows[1]["snapshot_sha256"]
+
+
+def test_failed_controls_leave_the_published_report_untouched(built, monkeypatch):
+    files = [built / "FinRecon_Reconciliation.xlsx", built / "data" / "exceptions.csv",
+             built / "data" / "control_totals.csv", built / "data" / "refresh_log.csv"]
+    before = {p: p.read_bytes() for p in files}
+    real = R.controls
+
+    def broken(db, run_id, fx):
+        out = real(db, run_id, fx)
+        out[0].loaded_cents += 1          # one cent lost between the source and the staging table
+        return out
+
+    monkeypatch.setattr(R, "controls", broken)
+    assert R.main(["--out", str(built)]) == 1
+    assert all(p.read_bytes() == before[p] for p in files)       # nothing published
+    failed = sorted((built / "build").glob("failed-*"))
+    assert failed and (failed[-1] / "data" / "control_totals.csv").exists()
+    assert "False" in (failed[-1] / "data" / "control_totals.csv").read_text()

@@ -54,6 +54,16 @@ jobs:
       - name: Demo on PostgreSQL must match the ground truth exactly
         run: python -m finrecon.pipeline demo --strict
 
+  alert-rules:
+    name: Prometheus alert rules (promtool)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: promtool check + unit tests
+        run: |
+          docker run --rm -v "$PWD/monitoring:/m" --entrypoint promtool prom/prometheus:v3.1.0 check rules /m/alerts.yml
+          docker run --rm -v "$PWD/monitoring:/m" -w /m --entrypoint promtool prom/prometheus:v3.1.0 test rules alerts_test.yml
+
   docker-stack:
     name: Docker stack end to end
     runs-on: ubuntu-latest
@@ -95,6 +105,32 @@ jobs:
             echo "dashboard_ro was able to write"; exit 1
           fi
           echo "write refused as expected"
+      - name: /metrics is internal only (404 through Caddy, 200 inside the network)
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost/metrics); echo "public /metrics -> $code"
+          [ "$code" = "404" ] || exit 1
+          docker compose exec -T dashboard python -c "import urllib.request as u; print(u.urlopen('http://localhost:8000/metrics').read().decode()[:400])"
+      - name: Prometheus + Grafana come up and scrape the app
+        run: |
+          docker compose --profile monitoring up -d --no-build prometheus grafana
+          for i in $(seq 1 60); do
+            n=$(curl -s 'http://localhost:9090/api/v1/query?query=up%7Bjob%3D%22finrecon%22%7D' | python3 -c "import sys,json; r=json.load(sys.stdin)['data']['result']; print(r[0]['value'][1] if r else 0)")
+            [ "$n" = "1" ] && { echo "target up"; break; }
+            sleep 3
+          done
+          [ "$n" = "1" ] || exit 1
+          for i in $(seq 1 40); do curl -sf http://localhost:3000/api/health && break; sleep 3; done
+          curl -sf -u admin:change-me 'http://localhost:3000/api/search?query=FinRecon' | grep -q finrecon-ops
+      - name: Fault drill - a QBO outage fires FinReconSourceDown
+        run: |
+          docker compose run --rm pipeline python -m finrecon.fault_drill qbo-outage
+          for i in $(seq 1 40); do
+            if curl -s http://localhost:9090/api/v1/alerts | python3 -c "import sys,json; a=json.load(sys.stdin)['data']['alerts']; sys.exit(0 if any(x['labels']['alertname']=='FinReconSourceDown' and x['labels'].get('source')=='qbo' and x['state']=='firing' for x in a) else 1)"; then
+              echo "FinReconSourceDown{source=qbo} is firing"; exit 0
+            fi
+            sleep 5
+          done
+          curl -s http://localhost:9090/api/v1/alerts; exit 1
       - name: Logs on failure
         if: failure()
-        run: docker compose logs --no-color
+        run: docker compose --profile monitoring logs --no-color

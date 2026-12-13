@@ -12,6 +12,7 @@ A failed pull is never stored as zero.
 from __future__ import annotations
 
 import json
+import time
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -94,6 +95,7 @@ class IngestionRunner:
                            else datetime.now(timezone.utc).replace(microsecond=0).isoformat())
         self.ids = N.IdMap()
         self.summary: dict[str, dict] = {}
+        self._clock: dict[tuple[str, str], float] = {}
 
     # ------------------------------------------------------------------ helpers
     def _dq(self, source: str, scope: str, check: str, passed: bool, severity: str, detail: str = "") -> None:
@@ -116,8 +118,19 @@ class IngestionRunner:
         rows = self.db.query("SELECT * FROM ingestion_checkpoints WHERE source = ? AND scope = ?", (source, scope))
         return rows[0] if rows else None
 
+    def _start_clock(self, source: str, scope: str) -> None:
+        self._clock[(source, scope)] = time.perf_counter()
+
     def _record_run(self, source, scope, status, started, *, client=None, location=None, window=(None, None),
                     expected=None, received=None, stats: CallStats | None = None, error=None, last_ok=None) -> None:
+        t0 = self._clock.pop((source, scope), None)
+        self.db.upsert("ingestion_metrics", {
+            "run_id": self.run_id, "source": source, "scope": scope,
+            "wall_ms": int(round((time.perf_counter() - t0) * 1000)) if t0 is not None else 0,
+            "api_requests": stats.requests if stats else 0, "api_retries": stats.retries if stats else 0,
+            "api_failed": status == "failed",
+            "recorded_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat()},
+            ["run_id", "source", "scope"])
         self.db.upsert("ingestion_runs", {
             "run_id": self.run_id, "source": source, "scope": scope, "client_id": client, "location_id": location,
             "window_start": window[0], "window_end": window[1], "started_at": started, "finished_at": self.now,
@@ -180,6 +193,7 @@ class IngestionRunner:
     # ------------------------------------------------------------------ QuickBooks
     def ingest_qbo(self) -> None:
         source, scope, started = "qbo", "company", self.now
+        self._start_clock(source, scope)
         client = self.src.qbo
         client.stats = CallStats()
         try:
@@ -267,6 +281,7 @@ class IngestionRunner:
     # ------------------------------------------------------------------ Stripe
     def ingest_stripe(self) -> None:
         source, scope, started = "stripe", "account", self.now
+        self._start_clock(source, scope)
         client = self.src.stripe
         client.stats = CallStats()
         try:
@@ -365,6 +380,7 @@ class IngestionRunner:
 
     def _ingest_location(self, c: dict, loc: dict, cid: str, lid: str, scope: str, pre_error) -> str:
         source, started = "ad_platform", self.now
+        self._start_clock(source, scope)
         cp = self._checkpoint(source, scope)
         start = self.s.window_start
         if cp:

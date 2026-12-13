@@ -1,0 +1,89 @@
+# promtool test rules monitoring/alerts_test.yml
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  - name: healthy run fires nothing
+    interval: 1m
+    input_series:
+      - series: 'up{job="finrecon"}'
+        values: '1x10'
+      - series: 'finrecon_up'
+        values: '1x10'
+      - series: 'finrecon_pipeline_last_run_completed'
+        values: '1x10'
+      - series: 'finrecon_pipeline_success_ratio{source="qbo"}'
+        values: '1x10'
+      - series: 'finrecon_api_failure_ratio{source="qbo"}'
+        values: '0x10'
+      - series: 'finrecon_duplicate_ratio'
+        values: '0.01x10'
+      - series: 'finrecon_missing_records{kind="ingestion"}'
+        values: '0x10'
+    alert_rule_test:
+      - {eval_time: 10m, alertname: FinReconSourcePullFailures, exp_alerts: []}
+      - {eval_time: 10m, alertname: FinReconSourceDown, exp_alerts: []}
+      - {eval_time: 10m, alertname: FinReconApiFailureRateHigh, exp_alerts: []}
+      - {eval_time: 10m, alertname: FinReconDuplicateRateHigh, exp_alerts: []}
+      - {eval_time: 10m, alertname: FinReconMissingRecords, exp_alerts: []}
+      - {eval_time: 10m, alertname: FinReconMetricsDown, exp_alerts: []}
+
+  - name: QBO outage
+    interval: 1m
+    input_series:
+      - series: 'finrecon_pipeline_success_ratio{source="qbo"}'
+        values: '1 1 0 0 0'
+      - series: 'finrecon_api_failure_ratio{source="qbo"}'
+        values: '0 0 1 1 1'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: FinReconSourceDown
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: FinReconSourceDown
+        exp_alerts:
+          - exp_labels: {severity: critical, source: qbo}
+            exp_annotations:
+              summary: "qbo: every pull in the latest run failed"
+              description: "The qbo API was unreachable for the whole run. Its data is NO_DATA or STALE."
+      - eval_time: 3m
+        alertname: FinReconApiFailureRateHigh
+        exp_alerts:
+          - exp_labels: {severity: warning, source: qbo}
+            exp_annotations:
+              summary: "qbo: 100% of API requests failed"
+              description: "More than a quarter of requests to qbo needed a retry or were abandoned."
+
+  - name: stale data
+    interval: 1m
+    input_series:
+      - series: 'finrecon_data_validated_lag_days{source="ad_platform",scope="harbor/astoria"}'
+        values: '0 0 5 5'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: FinReconDataStale
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: FinReconDataStale
+        exp_alerts:
+          - exp_labels: {severity: warning, source: ad_platform, scope: harbor/astoria}
+            exp_annotations:
+              summary: "ad_platform harbor/astoria: data 5 days behind"
+              description: "Validated data for ad_platform / harbor/astoria lags the run date by more than 2 days."
+
+  - name: metrics endpoint down needs 5 minutes
+    interval: 1m
+    input_series:
+      - series: 'up{job="finrecon"}'
+        values: '0x10'
+    alert_rule_test:
+      - {eval_time: 3m, alertname: FinReconMetricsDown, exp_alerts: []}
+      - eval_time: 6m
+        alertname: FinReconMetricsDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: finrecon}
+            exp_annotations:
+              summary: "FinRecon metrics unavailable"
+              description: "Prometheus cannot read pipeline metrics (web app down or database unreachable)."

@@ -8,5 +8,8 @@
 		Referrer-Policy "no-referrer"
 		-Server
 	}
+	# /metrics is for the internal Prometheus only (it scrapes dashboard:8000 directly)
+	@metrics path /metrics
+	respond @metrics 404
 	reverse_proxy dashboard:8000
 }

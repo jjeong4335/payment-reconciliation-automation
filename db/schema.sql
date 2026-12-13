@@ -230,6 +230,21 @@ CREATE TABLE IF NOT EXISTS ingestion_runs (
     PRIMARY KEY (run_id, source, scope)
 );
 
+-- Wall-clock cost of each ingestion_runs row, for operational monitoring.
+-- Kept apart from ingestion_runs because offline runs use a simulated clock
+-- there (reproducible snapshots), while these timings are always real.
+CREATE TABLE IF NOT EXISTS ingestion_metrics (
+    run_id        TEXT NOT NULL,
+    source        TEXT NOT NULL,
+    scope         TEXT NOT NULL,
+    wall_ms       INTEGER NOT NULL,
+    api_requests  INTEGER NOT NULL,
+    api_retries   INTEGER NOT NULL,
+    api_failed    BOOLEAN NOT NULL,
+    recorded_at   TIMESTAMPTZ NOT NULL,
+    PRIMARY KEY (run_id, source, scope)
+);
+
 CREATE TABLE IF NOT EXISTS ingestion_checkpoints (
     source                   TEXT NOT NULL,
     scope                    TEXT NOT NULL,

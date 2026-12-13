@@ -1,0 +1,93 @@
+table ControlTotals
+	lineageTag: 471c28ea-3c33-53dc-b96f-4cc176325c7a
+
+	measure 'Controls Passing' = COUNTROWS ( FILTER ( ControlTotals, ControlTotals[source_n] = ControlTotals[loaded_n] && ControlTotals[source_cents] = ControlTotals[loaded_cents] && ControlTotals[loaded_n] = ControlTotals[report_n] + ControlTotals[excluded_n] && ControlTotals[loaded_cents] = ControlTotals[report_cents] + ControlTotals[excluded_cents] ) ) + 0
+		formatString: 0
+		lineageTag: 867ef00e-144b-5267-af2f-9b5d3df47bd0
+
+	measure 'Controls Total' = COUNTROWS ( ControlTotals )
+		formatString: 0
+		lineageTag: 11309f9a-adc0-5771-a353-00232e9ade57
+
+	measure 'Report Ties To Detail' = VAR d = SUMX ( ControlTotals, VAR e = ControlTotals[entity] VAR n = ControlTotals[report_n] RETURN ABS ( n - CALCULATE ( COUNTROWS ( Reconciliation ), Reconciliation[record_type] = e ) ) ) RETURN IF ( d = 0, "PASS", "FAIL" )
+		lineageTag: 95efceed-92e2-5543-a326-97654753313c
+
+	measure 'Control Status' = IF ( [Controls Passing] = [Controls Total], "PASS", "FAIL" )
+		lineageTag: 8e579bee-0336-546d-a446-a02bb9cd7e6e
+
+	column entity
+		dataType: string
+		lineageTag: 401fe4cb-ea7e-5367-a0c4-66e031817614
+		summarizeBy: none
+		sourceColumn: entity
+
+	column source_file
+		dataType: string
+		lineageTag: e328e088-7c5a-5856-8eb3-df353b58d433
+		summarizeBy: none
+		sourceColumn: source_file
+
+	column source_n
+		dataType: int64
+		lineageTag: 40068f17-7636-55e3-bc7a-53251062e129
+		summarizeBy: none
+		sourceColumn: source_n
+
+	column source_cents
+		dataType: int64
+		lineageTag: c96c7987-723e-572e-a885-2bcdfa26b8f9
+		summarizeBy: none
+		sourceColumn: source_cents
+
+	column loaded_n
+		dataType: int64
+		lineageTag: 3335696d-af8e-5a05-ad4c-0b2fe2da0c90
+		summarizeBy: none
+		sourceColumn: loaded_n
+
+	column loaded_cents
+		dataType: int64
+		lineageTag: c682ba92-c1cb-5053-baa1-d66e3056c88c
+		summarizeBy: none
+		sourceColumn: loaded_cents
+
+	column report_n
+		dataType: int64
+		lineageTag: 0af4a281-5f26-5a5d-a578-429d14fab883
+		summarizeBy: none
+		sourceColumn: report_n
+
+	column report_cents
+		dataType: int64
+		lineageTag: 0a348145-580d-52c3-985e-22af80320fe5
+		summarizeBy: none
+		sourceColumn: report_cents
+
+	column excluded_n
+		dataType: int64
+		lineageTag: 63f9c786-c212-59a5-9902-713d57cccb9b
+		summarizeBy: none
+		sourceColumn: excluded_n
+
+	column excluded_cents
+		dataType: int64
+		lineageTag: 3afdb5b1-dd59-53d3-8e0a-2d34a8182440
+		summarizeBy: none
+		sourceColumn: excluded_cents
+
+	column passed
+		dataType: string
+		lineageTag: d82a6d2c-f70e-54ad-bac8-1d82f0c900bf
+		summarizeBy: none
+		sourceColumn: passed
+
+	partition ControlTotals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "control_totals.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"entity", type text}, {"source_file", type text}, {"source_n", Int64.Type}, {"source_cents", Int64.Type}, {"loaded_n", Int64.Type}, {"loaded_cents", Int64.Type}, {"report_n", Int64.Type}, {"report_cents", Int64.Type}, {"excluded_n", Int64.Type}, {"excluded_cents", Int64.Type}, {"passed", type text}}, "en-US")
+				in
+				    Typed
+

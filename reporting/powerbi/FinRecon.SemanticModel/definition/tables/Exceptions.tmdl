@@ -1,0 +1,168 @@
+table Exceptions
+	lineageTag: fc1a3084-e7fd-58f6-bd7b-5831d2f43710
+
+	measure 'Exception Records' = COUNTROWS ( Exceptions )
+		formatString: #,0
+		lineageTag: 20b399de-b991-5a21-a639-fbdba3adf56b
+
+	measure 'Total Exposure' = SUM ( Exceptions[Exposure DAX] )
+		formatString: \$#,0.00
+		lineageTag: 2578d273-7ee4-5119-8bb7-efe99340afcc
+
+	measure 'Tier 1 Exposure' = CALCULATE ( [Total Exposure], Exceptions[tier] = 1 )
+		formatString: \$#,0.00
+		lineageTag: 7b1ec2bc-e748-5ad5-ae62-ea6b4ca9d006
+
+	measure 'High Urgency' = CALCULATE ( [Exception Records], Exceptions[Urgency DAX] = "High" ) + 0
+		formatString: #,0
+		lineageTag: f1b3588b-ec39-5b0d-bf1b-83d20b9de310
+
+	measure 'Oldest Exception Days' = MAX ( Exceptions[Age DAX] )
+		formatString: 0
+		lineageTag: ff10dad2-db53-54d2-85d4-cb14b02e02ac
+
+	measure 'Score Check Mismatches' = COUNTROWS ( FILTER ( Exceptions, ROUND ( Exceptions[Score DAX] - Exceptions[score], 2 ) <> 0 || Exceptions[Urgency DAX] <> Exceptions[urgency] || Exceptions[Age DAX] <> Exceptions[age_days] ) ) + 0
+		formatString: 0
+		lineageTag: 458502f9-a44b-598c-b37e-ff9b1d30f9b8
+
+	column rank
+		dataType: int64
+		lineageTag: 56532c2b-3f7f-5fb2-bee8-e7279a6953ad
+		summarizeBy: none
+		sourceColumn: rank
+
+	column tier
+		dataType: int64
+		lineageTag: e41e7a56-ddf9-57f6-9c3e-1804b056eb26
+		summarizeBy: none
+		sourceColumn: tier
+
+	column status
+		dataType: string
+		lineageTag: 9edd0aad-856a-5d7a-8b5d-663822d78b3a
+		summarizeBy: none
+		sourceColumn: status
+
+	column why_it_matters
+		dataType: string
+		lineageTag: 367575b8-1b6e-5c3c-bfeb-ab04f00c1455
+		summarizeBy: none
+		sourceColumn: why_it_matters
+
+	column record_type
+		dataType: string
+		lineageTag: 06bb537b-ac36-5895-91f4-a3848cccc323
+		summarizeBy: none
+		sourceColumn: record_type
+
+	column source_record_id
+		dataType: string
+		lineageTag: 48b7bf78-a32a-56a7-ada0-329eaa250f10
+		summarizeBy: none
+		sourceColumn: source_record_id
+
+	column client
+		dataType: string
+		lineageTag: 117fe3b8-2629-5623-aae9-ae8d397a49cd
+		summarizeBy: none
+		sourceColumn: client
+
+	column location
+		dataType: string
+		lineageTag: aa094e4b-2eab-50e9-8a0f-4ed0c59a041c
+		summarizeBy: none
+		sourceColumn: location
+
+	column record_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: fe817c47-d545-5367-80b9-92857ec4692b
+		summarizeBy: none
+		sourceColumn: record_date
+
+	column amount_cents
+		dataType: int64
+		lineageTag: 8ca5496a-5e6e-5275-82df-9716484f00bc
+		summarizeBy: none
+		sourceColumn: amount_cents
+
+	column diff_cents
+		dataType: int64
+		lineageTag: 46f7259a-3649-5e40-b1d9-15cb73a50f41
+		summarizeBy: none
+		sourceColumn: diff_cents
+
+	column age_days
+		dataType: int64
+		lineageTag: 740ce35e-d0fb-565a-9178-49f36196cb9c
+		summarizeBy: none
+		sourceColumn: age_days
+
+	column bucket
+		dataType: string
+		lineageTag: 928de7c4-75fd-5fce-8e05-3c6622926b46
+		summarizeBy: none
+		sourceColumn: bucket
+
+	column exposure
+		dataType: double
+		lineageTag: 1c4a273f-7805-55c9-a828-0e0a3c90cbd6
+		summarizeBy: none
+		sourceColumn: exposure
+
+	column score
+		dataType: double
+		lineageTag: 1adff704-12fa-5862-b32b-68d32c20ad8b
+		summarizeBy: none
+		sourceColumn: score
+
+	column urgency
+		dataType: string
+		lineageTag: e5d94660-58e8-5188-b951-846d997347fa
+		summarizeBy: none
+		sourceColumn: urgency
+
+	column reason
+		dataType: string
+		lineageTag: 01ffd3fe-9303-5593-9b0b-286358880f4c
+		summarizeBy: none
+		sourceColumn: reason
+
+	column 'Exposure DAX' = IF ( Exceptions[status] = "AMOUNT_MISMATCH", ABS ( Exceptions[diff_cents] ), ABS ( Exceptions[amount_cents] ) ) / 100
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: f00788a0-95ef-5180-b6d1-0a8848ce5937
+		summarizeBy: none
+
+	column 'Age DAX' = INT ( MAX ( Settings[as_of] ) - Exceptions[record_date] )
+		dataType: int64
+		formatString: 0
+		lineageTag: 29639da3-4db4-536f-adb0-84265005e534
+		summarizeBy: none
+
+	column 'Score DAX' = ROUND ( Exceptions[Exposure DAX] * ( 1 + Exceptions[Age DAX] / MAX ( Settings[age_weight_days] ) ), 2 )
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 573fc287-d228-55b3-9c28-0f6306c6aa6a
+		summarizeBy: none
+
+	column 'Urgency DAX' = SWITCH ( TRUE (), Exceptions[Score DAX] >= MAX ( Settings[high_score] ), "High", Exceptions[Score DAX] >= MAX ( Settings[medium_score] ), "Medium", "Low" )
+		dataType: string
+		lineageTag: 326dc1f1-83b6-5174-a966-b8cf4fe8465c
+		summarizeBy: none
+
+	column 'Age bucket DAX' = SWITCH ( TRUE (), Exceptions[Age DAX] <= 7, "0-7", Exceptions[Age DAX] <= 30, "8-30", Exceptions[Age DAX] <= 60, "31-60", "61+" )
+		dataType: string
+		lineageTag: 02fa7d1f-b277-5989-82be-e5340d6bd1ec
+		summarizeBy: none
+
+	partition Exceptions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "exceptions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"rank", Int64.Type}, {"tier", Int64.Type}, {"status", type text}, {"why_it_matters", type text}, {"record_type", type text}, {"source_record_id", type text}, {"client", type text}, {"location", type text}, {"record_date", type date}, {"amount_cents", Int64.Type}, {"diff_cents", Int64.Type}, {"age_days", Int64.Type}, {"bucket", type text}, {"exposure", type number}, {"score", type number}, {"urgency", type text}, {"reason", type text}}, "en-US")
+				in
+				    Typed
+

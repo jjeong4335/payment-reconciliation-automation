@@ -1,0 +1,138 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "filters": "[]",
+  "sections": [
+    {
+      "name": "overview",
+      "displayName": "Exceptions",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 0,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"card1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Exceptions.Exception Records\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e0\", \"Entity\": \"Exceptions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Exception Records\"}, \"Name\": \"Exceptions.Exception Records\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Exception records'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 330,
+          "y": 20,
+          "z": 0,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"card2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 20, \"z\": 0, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Exceptions.Total Exposure\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e0\", \"Entity\": \"Exceptions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Total Exposure\"}, \"Name\": \"Exceptions.Total Exposure\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Total exposure'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 20,
+          "z": 0,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"card3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 20, \"z\": 0, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Exceptions.Tier 1 Exposure\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e0\", \"Entity\": \"Exceptions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Tier 1 Exposure\"}, \"Name\": \"Exceptions.Tier 1 Exposure\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tier 1: books wrong now'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 950,
+          "y": 20,
+          "z": 0,
+          "width": 310,
+          "height": 110,
+          "config": "{\"name\": \"card4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 950, \"y\": 20, \"z\": 0, \"width\": 310, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ControlTotals.Control Status\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c0\", \"Entity\": \"ControlTotals\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"Control Status\"}, \"Name\": \"ControlTotals.Control Status\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Control totals'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 150,
+          "z": 0,
+          "width": 600,
+          "height": 220,
+          "config": "{\"name\": \"matrix1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 150, \"z\": 0, \"width\": 600, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"Exceptions.tier\"}], \"Columns\": [{\"queryRef\": \"Exceptions.Age bucket DAX\"}], \"Values\": [{\"queryRef\": \"Exceptions.Total Exposure\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e0\", \"Entity\": \"Exceptions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"tier\"}, \"Name\": \"Exceptions.tier\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Age bucket DAX\"}, \"Name\": \"Exceptions.Age bucket DAX\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Total Exposure\"}, \"Name\": \"Exceptions.Total Exposure\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Exposure by tier and age'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 150,
+          "z": 0,
+          "width": 620,
+          "height": 220,
+          "config": "{\"name\": \"bar1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 150, \"z\": 0, \"width\": 620, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Exceptions.client\"}], \"Y\": [{\"queryRef\": \"Exceptions.Total Exposure\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e0\", \"Entity\": \"Exceptions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"client\"}, \"Name\": \"Exceptions.client\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Total Exposure\"}, \"Name\": \"Exceptions.Total Exposure\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Exposure by client'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 390,
+          "z": 0,
+          "width": 1240,
+          "height": 310,
+          "config": "{\"name\": \"table1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 390, \"z\": 0, \"width\": 1240, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"Exceptions.rank\"}, {\"queryRef\": \"Exceptions.tier\"}, {\"queryRef\": \"Exceptions.Urgency DAX\"}, {\"queryRef\": \"Exceptions.status\"}, {\"queryRef\": \"Exceptions.client\"}, {\"queryRef\": \"Exceptions.location\"}, {\"queryRef\": \"Exceptions.Exposure DAX\"}, {\"queryRef\": \"Exceptions.Age DAX\"}, {\"queryRef\": \"Exceptions.Score DAX\"}, {\"queryRef\": \"Exceptions.why_it_matters\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e0\", \"Entity\": \"Exceptions\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"rank\"}, \"Name\": \"Exceptions.rank\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"tier\"}, \"Name\": \"Exceptions.tier\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Urgency DAX\"}, \"Name\": \"Exceptions.Urgency DAX\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"status\"}, \"Name\": \"Exceptions.status\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"client\"}, \"Name\": \"Exceptions.client\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"location\"}, \"Name\": \"Exceptions.location\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Exposure DAX\"}, \"Name\": \"Exceptions.Exposure DAX\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Age DAX\"}, \"Name\": \"Exceptions.Age DAX\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Score DAX\"}, \"Name\": \"Exceptions.Score DAX\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"why_it_matters\"}, \"Name\": \"Exceptions.why_it_matters\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Exception queue (sort by rank)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    },
+    {
+      "name": "controls",
+      "displayName": "Controls and refresh",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 0,
+          "width": 1240,
+          "height": 260,
+          "config": "{\"name\": \"ctable\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 1240, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"ControlTotals.entity\"}, {\"queryRef\": \"ControlTotals.source_n\"}, {\"queryRef\": \"ControlTotals.loaded_n\"}, {\"queryRef\": \"ControlTotals.report_n\"}, {\"queryRef\": \"ControlTotals.excluded_n\"}, {\"queryRef\": \"ControlTotals.source_cents\"}, {\"queryRef\": \"ControlTotals.loaded_cents\"}, {\"queryRef\": \"ControlTotals.report_cents\"}, {\"queryRef\": \"ControlTotals.excluded_cents\"}, {\"queryRef\": \"ControlTotals.passed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c0\", \"Entity\": \"ControlTotals\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"entity\"}, \"Name\": \"ControlTotals.entity\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"source_n\"}, \"Name\": \"ControlTotals.source_n\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"loaded_n\"}, \"Name\": \"ControlTotals.loaded_n\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"report_n\"}, \"Name\": \"ControlTotals.report_n\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"excluded_n\"}, \"Name\": \"ControlTotals.excluded_n\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"source_cents\"}, \"Name\": \"ControlTotals.source_cents\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"loaded_cents\"}, \"Name\": \"ControlTotals.loaded_cents\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"report_cents\"}, \"Name\": \"ControlTotals.report_cents\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"excluded_cents\"}, \"Name\": \"ControlTotals.excluded_cents\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"passed\"}, \"Name\": \"ControlTotals.passed\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Control totals (cents): source = loaded = report + excluded'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 300,
+          "z": 0,
+          "width": 400,
+          "height": 110,
+          "config": "{\"name\": \"cc1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 300, \"z\": 0, \"width\": 400, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ControlTotals.Report Ties To Detail\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c0\", \"Entity\": \"ControlTotals\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c0\"}}, \"Property\": \"Report Ties To Detail\"}, \"Name\": \"ControlTotals.Report Ties To Detail\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Report counts tie to the detail table'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 300,
+          "z": 0,
+          "width": 400,
+          "height": 110,
+          "config": "{\"name\": \"cc2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 300, \"z\": 0, \"width\": 400, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Exceptions.Score Check Mismatches\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e0\", \"Entity\": \"Exceptions\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e0\"}}, \"Property\": \"Score Check Mismatches\"}, \"Name\": \"Exceptions.Score Check Mismatches\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'DAX vs export: score/urgency/age mismatches'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 860,
+          "y": 300,
+          "z": 0,
+          "width": 400,
+          "height": 110,
+          "config": "{\"name\": \"cc3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 860, \"y\": 300, \"z\": 0, \"width\": 400, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Reconciliation.Match Rate (payments)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r0\", \"Entity\": \"Reconciliation\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r0\"}}, \"Property\": \"Match Rate (payments)\"}, \"Name\": \"Reconciliation.Match Rate (payments)\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Payment records reconciled'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 430,
+          "z": 0,
+          "width": 1240,
+          "height": 270,
+          "config": "{\"name\": \"log\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 430, \"z\": 0, \"width\": 1240, \"height\": 270}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"RefreshLog.refreshed_at\"}, {\"queryRef\": \"RefreshLog.run_id\"}, {\"queryRef\": \"RefreshLog.snapshot_sha256\"}, {\"queryRef\": \"RefreshLog.records\"}, {\"queryRef\": \"RefreshLog.exceptions\"}, {\"queryRef\": \"RefreshLog.controls_passed\"}, {\"queryRef\": \"RefreshLog.scenarios\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"r0\", \"Entity\": \"RefreshLog\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r0\"}}, \"Property\": \"refreshed_at\"}, \"Name\": \"RefreshLog.refreshed_at\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r0\"}}, \"Property\": \"run_id\"}, \"Name\": \"RefreshLog.run_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r0\"}}, \"Property\": \"snapshot_sha256\"}, \"Name\": \"RefreshLog.snapshot_sha256\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r0\"}}, \"Property\": \"records\"}, \"Name\": \"RefreshLog.records\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r0\"}}, \"Property\": \"exceptions\"}, \"Name\": \"RefreshLog.exceptions\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r0\"}}, \"Property\": \"controls_passed\"}, \"Name\": \"RefreshLog.controls_passed\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"r0\"}}, \"Property\": \"scenarios\"}, \"Name\": \"RefreshLog.scenarios\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Refresh log'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "filters": "[]"
+    }
+  ]
+}

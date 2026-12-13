@@ -1,0 +1,73 @@
+table RefreshLog
+	lineageTag: 69f264d0-3c78-57c2-8ee8-344440c1d678
+
+	column refreshed_at
+		dataType: string
+		lineageTag: 0d5e2868-9e39-5f8f-ba3e-e75c5eff97be
+		summarizeBy: none
+		sourceColumn: refreshed_at
+
+	column run_id
+		dataType: string
+		lineageTag: 4bbc321f-e335-5dc2-8a6e-b57c046164ed
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column as_of
+		dataType: string
+		lineageTag: 9432622a-e73e-5e4b-a441-a39cec2954e9
+		summarizeBy: none
+		sourceColumn: as_of
+
+	column snapshot
+		dataType: string
+		lineageTag: 6dd787ba-c78c-5290-9dd1-975d988fc6ca
+		summarizeBy: none
+		sourceColumn: snapshot
+
+	column snapshot_sha256
+		dataType: string
+		lineageTag: 4a2006b3-a0f1-51c1-8775-f5b2586dfb8a
+		summarizeBy: none
+		sourceColumn: snapshot_sha256
+
+	column records
+		dataType: int64
+		lineageTag: 0a2f317d-e3ec-5c23-b48c-ae82bf25c111
+		summarizeBy: none
+		sourceColumn: records
+
+	column exceptions
+		dataType: int64
+		lineageTag: a6c64841-da8d-57d5-b46f-06277159ffb6
+		summarizeBy: none
+		sourceColumn: exceptions
+
+	column controls_passed
+		dataType: int64
+		lineageTag: 4587b80b-4b73-5ce9-9bbc-1f5cb40dd0fc
+		summarizeBy: none
+		sourceColumn: controls_passed
+
+	column controls_total
+		dataType: int64
+		lineageTag: 43aa9afe-5fcf-525f-8ec2-3a9433f933e5
+		summarizeBy: none
+		sourceColumn: controls_total
+
+	column scenarios
+		dataType: string
+		lineageTag: 5ce2ecf6-8ee5-5348-8cbf-47762a1932df
+		summarizeBy: none
+		sourceColumn: scenarios
+
+	partition RefreshLog = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "refresh_log.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"refreshed_at", type text}, {"run_id", type text}, {"as_of", type text}, {"snapshot", type text}, {"snapshot_sha256", type text}, {"records", Int64.Type}, {"exceptions", Int64.Type}, {"controls_passed", Int64.Type}, {"controls_total", Int64.Type}, {"scenarios", type text}}, "en-US")
+				in
+				    Typed
+

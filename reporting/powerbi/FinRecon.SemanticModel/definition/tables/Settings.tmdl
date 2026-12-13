@@ -1,0 +1,38 @@
+table Settings
+	lineageTag: fe34756a-159f-5beb-a3ad-6042070ca2dd
+
+	column as_of
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c814b298-1946-5138-889e-a5045897bc5e
+		summarizeBy: none
+		sourceColumn: as_of
+
+	column age_weight_days
+		dataType: int64
+		lineageTag: 6b251831-b270-5e2b-8ed6-af989130b159
+		summarizeBy: none
+		sourceColumn: age_weight_days
+
+	column high_score
+		dataType: double
+		lineageTag: 1fb081f5-7b8f-5f90-a21e-bd9270d583c8
+		summarizeBy: none
+		sourceColumn: high_score
+
+	column medium_score
+		dataType: double
+		lineageTag: d02feab1-3dac-5ac7-867a-c9cbf7d2d37e
+		summarizeBy: none
+		sourceColumn: medium_score
+
+	partition Settings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "settings.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"as_of", type date}, {"age_weight_days", Int64.Type}, {"high_score", type number}, {"medium_score", type number}}, "en-US")
+				in
+				    Typed
+

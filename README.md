@@ -283,6 +283,36 @@ PostgreSQL with 66 final-state queries compared value by value against SQLite (i
 statements (DDL, `ON CONFLICT` upserts, deletes) executed successfully. The UCI load sequence was replayed on
 PostgreSQL with identical resulting tables.
 
+## Excel and Power BI report
+
+`python -m finrecon.report_export` rebuilds the reconciliation from the captured sandbox snapshot and writes:
+
+- `reporting/FinRecon_Reconciliation.xlsx`: Summary, a prioritised Exceptions sheet, Control Totals, every
+  reconciliation result, Settings and a Refresh Log. Every derived number is a live formula (237 of them),
+  so changing the as-of date or a threshold on Settings re-ranks the queue.
+- `reporting/powerbi/FinRecon.pbip`: a Power BI project (semantic model in TMDL plus two report pages) that loads
+  `reporting/data/*.csv`. Open it in Power BI Desktop on Windows, point the `DataFolder` parameter at the CSV
+  folder and refresh.
+
+**Priority.** Exceptions are ordered by book-impact tier (1: the ledger is wrong now, such as cash received but
+not recorded; 2: a correction is needed; 3: a person must decide), then by
+`score = exposure x (1 + age in days / 30)`, so a $1,000 item 30 days old ranks with a $2,000 item found today.
+Exposure is the full amount, except for an amount mismatch, where only the difference is at stake.
+
+**Control totals.** Record counts and amounts are taken three independent ways for invoices, QBO payments and
+refunds, and Stripe payments and refunds: straight from the API JSON files, from the loaded staging tables,
+and as reconciled records plus records excluded as out of scope. They must agree; the export exits 1 if any
+control fails. In the workbook the report-side counts are `COUNTIF`s over the detail sheet, and in Power BI
+the `Report Ties To Detail` and `Score Check Mismatches` measures recompute the same checks in DAX.
+
+| Entity | Source | Loaded | Reconciled + excluded |
+|---|---|---|---|
+| QBO invoices | 86 / $152,598.10 | 86 | 55 + 31 |
+| QBO payments | 63 / $120,649.28 | 63 | 47 + 16 |
+| QBO refunds | 2 / $237.50 | 2 | 1 + 1 |
+| Stripe payments | 46 / $111,595.46 | 46 | 46 + 0 |
+| Stripe refunds | 2 / $350.00 | 2 | 2 + 0 |
+
 ## What is verified and what is not
 
 | Component | Status |
@@ -304,7 +334,7 @@ python -m pip install -r requirements-dev.txt
 python -m finrecon.pipeline demo        # builds data/finrecon.db (SQLite) and prints the evaluation
 python -m pytest
 python manage.py runserver              # http://127.0.0.1:8000
-python -m finrecon.pipeline report      # reports/snapshot.html, a static fallback
+python -m finrecon.pipeline report      # reporting/snapshot.html, a static fallback
 ```
 
 Docker (PostgreSQL + dashboard + Caddy): `cp .env.example .env`, set passwords, `docker compose up -d --build`.

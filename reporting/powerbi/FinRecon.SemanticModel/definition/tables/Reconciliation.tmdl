@@ -1,0 +1,106 @@
+table Reconciliation
+	lineageTag: 6123cddd-3c71-5ea4-818e-f0759955359a
+
+	measure 'Reconciled Records' = COUNTROWS ( Reconciliation )
+		formatString: #,0
+		lineageTag: a82bc645-45cb-5b86-ad56-a81b4c4296d7
+
+	measure 'Match Rate (payments)' = DIVIDE ( CALCULATE ( [Reconciled Records], Reconciliation[status] = "MATCHED", Reconciliation[record_type] IN { "stripe_payment", "qbo_payment" } ), CALCULATE ( [Reconciled Records], Reconciliation[record_type] IN { "stripe_payment", "qbo_payment" } ) )
+		formatString: 0.0%
+		lineageTag: 012414cf-9a1e-578b-ad4b-694736e56691
+
+	column record_type
+		dataType: string
+		lineageTag: 1d309b56-0b57-5681-b81a-898ccc386053
+		summarizeBy: none
+		sourceColumn: record_type
+
+	column source
+		dataType: string
+		lineageTag: c8001481-6acf-5d5f-9998-c4492a050ca2
+		summarizeBy: none
+		sourceColumn: source
+
+	column source_record_id
+		dataType: string
+		lineageTag: 49cfd46f-e0eb-51ec-a423-b4b43be830c1
+		summarizeBy: none
+		sourceColumn: source_record_id
+
+	column client
+		dataType: string
+		lineageTag: 7f9d01bc-bc1d-518a-a3dc-6801686489a6
+		summarizeBy: none
+		sourceColumn: client
+
+	column location
+		dataType: string
+		lineageTag: f7a20f1c-c731-55d3-89ad-00aace9e5eeb
+		summarizeBy: none
+		sourceColumn: location
+
+	column status
+		dataType: string
+		lineageTag: da7cdfc8-0296-5b92-bda8-70e1a243e0c5
+		summarizeBy: none
+		sourceColumn: status
+
+	column is_exception
+		dataType: int64
+		lineageTag: 3b27b251-cd37-52e0-a1de-8c60edf89de7
+		summarizeBy: none
+		sourceColumn: is_exception
+
+	column match_method
+		dataType: string
+		lineageTag: c7324589-610e-5ae4-8491-001adf80acbc
+		summarizeBy: none
+		sourceColumn: match_method
+
+	column amount_cents
+		dataType: int64
+		lineageTag: 4868e069-76fd-53cb-a41c-f12062b5222b
+		summarizeBy: none
+		sourceColumn: amount_cents
+
+	column counterpart_amount_cents
+		dataType: int64
+		lineageTag: 3440f5d3-a654-58a9-8dfc-790165879f58
+		summarizeBy: none
+		sourceColumn: counterpart_amount_cents
+
+	column diff_cents
+		dataType: int64
+		lineageTag: c9efb0de-3291-5beb-bc2c-fb73d6880256
+		summarizeBy: none
+		sourceColumn: diff_cents
+
+	column currency
+		dataType: string
+		lineageTag: 1b13d3d7-b6a8-5798-be26-dba1092c7f1a
+		summarizeBy: none
+		sourceColumn: currency
+
+	column record_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e68ffd59-7c3c-579e-85a8-98b5d05224d0
+		summarizeBy: none
+		sourceColumn: record_date
+
+	column reason
+		dataType: string
+		lineageTag: dadbd1ab-69aa-5274-ad69-af88e9a80a24
+		summarizeBy: none
+		sourceColumn: reason
+
+	partition Reconciliation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "reconciliation.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"record_type", type text}, {"source", type text}, {"source_record_id", type text}, {"client", type text}, {"location", type text}, {"status", type text}, {"is_exception", Int64.Type}, {"match_method", type text}, {"amount_cents", Int64.Type}, {"counterpart_amount_cents", Int64.Type}, {"diff_cents", Int64.Type}, {"currency", type text}, {"record_date", type date}, {"reason", type text}}, "en-US")
+				in
+				    Typed
+

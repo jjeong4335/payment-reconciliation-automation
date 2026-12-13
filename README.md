@@ -12,7 +12,7 @@
 |---|---|
 | **What** | Pulls QuickBooks, Stripe and ad-platform data for 3 clients × 15 locations, maps external IDs to internal ones, validates completeness and reconciles the systems, with every exception explained |
 | **Stack** | Python 3.12, PostgreSQL 16, explicit SQL (no ORM), Django, FastAPI (mock API), Docker Compose, AWS EC2 + Caddy, GitHub Actions |
-| **Results** | 27 / 27 scenarios and 226 / 226 items match the ground truth with 0 false positives and 0 missed exceptions · 1,067,371 real retail rows loaded in 73 s with nothing dropped · 88 tests on SQLite and PostgreSQL in CI |
+| **Results** | 27 / 27 scenarios and 226 / 226 items match the ground truth with 0 false positives and 0 missed exceptions · 1,067,371 real retail rows loaded in 73 s with nothing dropped · 119 tests on SQLite and PostgreSQL in CI · Prometheus/Grafana pipeline monitoring with alerts proven by fault drills |
 
 
 A small, correct data system that pulls accounting records (QuickBooks Online), payment-processing records (Stripe)
@@ -229,11 +229,44 @@ Full load on a MacBook: **1,067,371 rows in 73 s** (read + parse 40 s, write 26 
 The retail data has no Stripe or QuickBooks IDs, so it is never matched against the reconciliation, and `Country`
 is the customer's country, not a store location.
 
+## Monitoring
+
+The pipeline runs as a one-shot job, so operational health is derived from what it records in the database rather
+than from in-process counters. `finrecon/monitoring.py` turns the run tables into Prometheus metrics, the Django app
+serves them at `/metrics` (internal only: Caddy returns 404 for it publicly), and an opt-in Compose profile adds
+Prometheus and a provisioned Grafana dashboard.
+
+```bash
+docker compose --profile monitoring up -d --build      # + Prometheus (localhost:9090), Grafana (localhost:3000)
+python -m finrecon.monitoring                           # print the metrics for the local database
+```
+
+| Signal | Metric | Alert (`monitoring/alerts.yml`) |
+|---|---|---|
+| Pipeline success rate | `finrecon_pipeline_success_ratio{source}` | `FinReconSourcePullFailures` < 80%, `FinReconSourceDown` = 0 |
+| Data freshness | `finrecon_data_validated_lag_days{source,scope}`, `finrecon_data_last_success_timestamp_seconds` | `FinReconDataStale` > 2 days, `FinReconNoFreshRun` > 26 h |
+| Ingestion latency | `finrecon_ingestion_duration_seconds{source,scope}` (real wall clock, `ingestion_metrics` table) | `FinReconSlowIngestion` > 60 s |
+| Duplicate rate | `finrecon_duplicate_ratio` | `FinReconDuplicateRateHigh` > 5% |
+| Missing records | `finrecon_missing_records{kind="ingestion"\|"reconciliation"}` | `FinReconMissingRecords` > 0 |
+| API failure rate | `finrecon_api_failure_ratio{source}` (retried + abandoned requests / all requests) | `FinReconApiFailureRateHigh` > 25% |
+
+On the demo database the metrics reproduce the known scenarios exactly: the ad platform succeeds on 11 of 15
+locations (73%), the two incomplete extracts are 8 records short, Astoria is 5 days behind, Paterson has never
+been validated, and 2 of 151 reconciled records are duplicates. `tests/test_monitoring.py` asserts each of these.
+
+**Fault drills.** `python -m finrecon.fault_drill {qbo-outage|stripe-outage|ad-outage|stale}` appends one more run
+with failures injected at the transport layer, below the retry logic, so the real code paths produce the failed
+run records and the `STALE` status. The tests check that a QBO or Stripe outage drives that source's success rate
+to 0 and its API failure rate to 1, and that `stale` pushes every scope past the freshness threshold. In CI the
+Docker job starts Prometheus and Grafana, runs the QBO-outage drill inside the stack, and waits until Prometheus
+reports `FinReconSourceDown{source="qbo"}` as firing; a separate job runs `promtool` unit tests on the alert rules.
+Two consistency tests fail if an alert or a dashboard panel refers to a metric the exporter does not emit.
+
 ## Test results
 
 ```
 $ python -m pytest
-88 tests. All run in CI on SQLite and again on PostgreSQL 16 (one FastAPI route test is skipped where FastAPI is
+119 tests. All run in CI on SQLite and again on PostgreSQL 16 (one FastAPI route test is skipped where FastAPI is
 not installed)
 
 $ python -m finrecon.pipeline demo
@@ -325,6 +358,7 @@ the `Report Ties To Detail` and `Score Check Mismatches` measures recompute the 
 | QBO / Stripe live adapters, `seed/live_seed.py` | **Run end to end against real QuickBooks Online and Stripe sandboxes:** seeded, ingested twice through the APIs, reconciled — 27 / 27 scenarios, 226 / 226 items correct |
 | UCI module on the real file | Loaded end to end on a MacBook: 1,067,371 rows in 73 s, control totals passed (results below) |
 | Docker Compose stack | Built and exercised end to end in CI (pipeline, dashboard via Caddy, read-only role) |
+| Monitoring (Prometheus, Grafana, alerts) | Exporter and drills tested locally; stack, scraping and a firing alert exercised in the CI Docker job; rules unit-tested with promtool in CI |
 | EC2 / HTTPS deployment | Configuration and guide provided, not yet deployed |
 
 ## Local setup
@@ -347,7 +381,9 @@ AWS deployment: [docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md). Live sandboxes: [docs/
 finrecon/adapters/     QBO (OAuth2, STARTPOSITION paging), Stripe (cursor paging), mock ad API, offline transports
 finrecon/ingestion/    runner (retry, checkpoints, data status), normalize, raw archive, uci_retail (real public data)
 finrecon/recon/        engine.py, sql/*.sql, billing.py, accounting.py, evaluator.py
-finrecon/              config, db (PostgreSQL/SQLite), money, ids, dashboard_data, report, pipeline CLI
+finrecon/              config, db (PostgreSQL/SQLite), money, ids, dashboard_data, report, pipeline CLI,
+                       monitoring (Prometheus metrics), fault_drill
+monitoring/            prometheus.yml, alerts.yml (+ promtool tests), Grafana provisioning and dashboard
 mock_ad_api/           framework-free service + FastAPI app + stdlib server
 seed/                  scenario plan, offline fixture generator, live sandbox seeder + snapshot capture
 db/schema.sql          the data model (+ db/retail_staging.sql for the UCI module)

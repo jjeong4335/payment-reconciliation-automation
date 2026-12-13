@@ -326,6 +326,20 @@ def readyz(request):
     return JsonResponse(body, status=200 if not reasons else 503)
 
 
+def metrics(request):
+    """Prometheus scrape endpoint: pipeline health derived from the pipeline tables."""
+    from finrecon import monitoring
+
+    try:
+        body = _q(lambda db: monitoring.render(monitoring.collect(db)))
+    except Exception as exc:  # database unreachable: still answer, with up = 0
+        body = ("# HELP finrecon_up 1 if the metrics database is readable and has at least one pipeline run.\n"
+                "# TYPE finrecon_up gauge\nfinrecon_up 0\n")
+        return HttpResponse(body, status=200, content_type="text/plain; version=0.0.4; charset=utf-8",
+                            headers={"X-Metrics-Error": type(exc).__name__})
+    return HttpResponse(body, content_type="text/plain; version=0.0.4; charset=utf-8")
+
+
 def healthz(request):
     """Liveness: the process answers and the database is reachable."""
     try:

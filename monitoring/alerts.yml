@@ -1,0 +1,87 @@
+# Alert rules for pipeline health. Each one maps to a signal in the README's
+# "Monitoring" section. Thresholds are tuned for the demo: a daily pipeline
+# over 3 clients x 15 locations. Unit tests: monitoring/alerts_test.yml
+# (run with `promtool test rules monitoring/alerts_test.yml`).
+groups:
+  - name: finrecon-pipeline
+    rules:
+      - alert: FinReconMetricsDown
+        expr: up{job="finrecon"} == 0 or finrecon_up == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "FinRecon metrics unavailable"
+          description: "Prometheus cannot read pipeline metrics (web app down or database unreachable)."
+
+      - alert: FinReconPipelineRunNotCompleted
+        expr: finrecon_pipeline_last_run_completed == 0
+        for: 30m
+        labels: {severity: critical}
+        annotations:
+          summary: "Latest pipeline run did not complete"
+          description: "The latest run is not in status 'completed' after 30 minutes."
+
+      - alert: FinReconSourcePullFailures
+        expr: finrecon_pipeline_success_ratio{source!="all"} < 0.8
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.source }}: only {{ $value | humanizePercentage }} of pulls succeeded"
+          description: "Fewer than 80% of {{ $labels.source }} pulls in the latest run succeeded."
+
+      - alert: FinReconSourceDown
+        expr: finrecon_pipeline_success_ratio{source!="all"} == 0
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.source }}: every pull in the latest run failed"
+          description: "The {{ $labels.source }} API was unreachable for the whole run. Its data is NO_DATA or STALE."
+
+      - alert: FinReconApiFailureRateHigh
+        expr: finrecon_api_failure_ratio{source!="all"} > 0.25
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.source }}: {{ $value | humanizePercentage }} of API requests failed"
+          description: "More than a quarter of requests to {{ $labels.source }} needed a retry or were abandoned."
+
+      - alert: FinReconDataStale
+        expr: finrecon_data_validated_lag_days > 2
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.source }} {{ $labels.scope }}: data {{ $value }} days behind"
+          description: "Validated data for {{ $labels.source }} / {{ $labels.scope }} lags the run date by more than 2 days."
+
+      - alert: FinReconNoFreshRun
+        # wall-clock freshness: nothing has synced successfully in 26 hours
+        expr: time() - max(finrecon_data_last_success_timestamp_seconds) > 26 * 3600
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "No successful sync in the last 26 hours"
+          description: "The daily pipeline appears not to have run, or every source failed."
+
+      - alert: FinReconSlowIngestion
+        expr: finrecon_ingestion_duration_max_seconds > 60
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.source }}: slowest pull took {{ $value | humanizeDuration }}"
+          description: "A single {{ $labels.source }} pull took over 60 s, usually rate limiting or a slow API."
+
+      - alert: FinReconDuplicateRateHigh
+        expr: finrecon_duplicate_ratio > 0.05
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of reconciled records are duplicates"
+          description: "Duplicate payments above 5% of reconciled records usually mean a sync replayed."
+
+      - alert: FinReconMissingRecords
+        expr: finrecon_missing_records{kind="ingestion"} > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $value }} expected records were not received"
+          description: "Source APIs reported more records than they returned (pagination or truncated extract)."
+
+      - alert: FinReconGroundTruthRegression
+        expr: sum(finrecon_ground_truth_items{outcome!="correct"}) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: "Reconciliation no longer matches the ground truth"
+          description: "{{ $value }} evaluation items are wrong, missed or unexpected."

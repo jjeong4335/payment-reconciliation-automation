@@ -22,7 +22,8 @@ SCHEMA_PATH = ROOT / "db" / "schema.sql"
 # Optional modules with their own tables; created by init_schema, untouched by drop_all.
 EXTRA_SCHEMAS = [ROOT / "db" / "retail_staging.sql"]
 _BOOL_COLUMNS = {"passed", "is_exception", "simulated", "is_product", "missing_customer", "missing_description",
-                 "zero_price", "sub_penny", "possible_duplicate", "overlap_excluded", "overlap_conflict"}
+                 "zero_price", "sub_penny", "possible_duplicate", "overlap_excluded", "overlap_conflict",
+                 "api_failed"}
 
 VIEW_SQL = "SELECT * FROM reconciliation_results WHERE is_exception"
 

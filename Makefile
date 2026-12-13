@@ -1,4 +1,4 @@
-.PHONY: fixtures demo retail test report dashboard up down logs rebuild-data rebuild-retail backup
+.PHONY: metrics drill monitoring fixtures demo retail test report dashboard up down logs rebuild-data rebuild-retail backup
 fixtures:      ## regenerate offline fixtures + ground truth from seed/scenarios.py
 	python -m seed.generate_offline
 demo:          ## local run on SQLite (data/finrecon.db)
@@ -23,3 +23,9 @@ rebuild-retail:
 	docker compose run --rm retail
 backup:
 	docker compose exec -T db pg_dump -U finrecon_owner finrecon | gzip > backup-$$(date +%Y%m%d).sql.gz
+metrics:       ## print Prometheus metrics for the current database
+	python -m finrecon.monitoring
+drill:         ## inject a QBO outage run, then print the failure metrics
+	python -m finrecon.fault_drill qbo-outage && python -m finrecon.monitoring | grep -E 'success_ratio|failure_ratio'
+monitoring:    ## start the stack with Prometheus + Grafana
+	docker compose --profile monitoring up -d --build

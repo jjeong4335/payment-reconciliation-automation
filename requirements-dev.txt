@@ -1,3 +1,5 @@
 -r requirements.txt
 pytest>=8
 httpx>=0.27   # FastAPI TestClient
+prometheus-client>=0.21  # validates the /metrics exposition format in tests
+pyyaml>=6       # checks alert rules reference real metrics
